@@ -1,0 +1,11 @@
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+scikit-learn==1.8.0
+xgboost-cpu==3.5.0
+lightgbm==4.7.0
+catboost==1.2.10
+torch==2.8.0
+arch==8.0.0
+statsmodels==0.14.6
+patsy==1.0.3

@@ -1,0 +1,14 @@
+input/
+results/
+reproduction/
+tmp/
+acquire/raw/
+acquire/gkg/
+*.zip
+*.pdf
+*.csv
+!config/edition_hashes.csv
+inputs.sha256
+__pycache__/
+.venv/
+.env
