@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEOSCOPE | Independent headline review</title>
+<style>
+*{box-sizing:border-box}body{background:#edf3f4;color:#133349;font:18px/1.5 system-ui;margin:0}main{max-width:850px;margin:0 auto;padding:24px 18px}header,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}b{letter-spacing:2px;color:#086353;font-size:16px}h1{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:14px 0}
+h2{font-size:clamp(21px,4vw,28px);line-height:1.35;overflow-wrap:anywhere}details{max-width:100%;margin-bottom:20px}summary{cursor:pointer;color:#075c51;font-weight:600}
+section{background:white;border:1px solid #bed4d4;border-radius:12px;padding:clamp(14px,4vw,30px)}select,button,.file{font:inherit;color:inherit;max-width:100%;background:white;border:1px solid #7c9b9f;border-radius:7px;padding:9px 12px;cursor:pointer}select{display:block;width:100%;margin:6px 0 17px}label{font-weight:600}.file{font-weight:400}button.primary{background:#00695c;color:white;border-color:#00695c}button:disabled{opacity:.4}progress{width:100%;accent-color:#00695c;height:15px}small{color:#425d70}footer{margin-top:14px}#message{color:#8a3e10;font-weight:bold}#load{position:absolute;width:1px;opacity:0}.file:focus-within,button:focus-visible,select:focus-visible{outline:3px solid #ed9739}
+</style>
+<main>
+<header><b>GEOSCOPE &nbsp; / &nbsp; 08</b><small>Independent review • Private research</small></header>
+<h1>What does the headline say about oil supply?</h1>
+<details><summary>Read the labelling guide</summary>
+<p>Work alone. Use only the headline. Complete the 40 pilot items first. Resolve interpretation of the rules before starting the 60 blind items. Keep your blind decisions separate until both readers have finished.</p>
+<p><strong>Relevance</strong> requires crude oil, a petroleum supply route or a producer decision linked to disruption, geopolitics or a change in supply. Exclude price moves without a relevant cause, unrelated commodities, edible oils and company share news without supply information. Use unsure when unclear.</p>
+<p><strong>Supply direction</strong> means less supply or a threatened interruption, improved availability or relief, both, or no clear direction. A rising price alone gives no supply direction. Choose N/A only for irrelevant or unsure items.</p>
+<p><strong>Financial language</strong> describes the overall financial tone of the headline. Choose positive, negative, neutral, mixed or unsure, even if the item is irrelevant. A disruption may accompany a favourable financial result.</p>
+</details>
+<div class="bar"><div><label for="phase">Set</label><select id="phase"><option>Pilot</option><option>Blind</option></select></div>
+<div><label for="reader">Reader</label><select id="reader"><option>A</option><option>B</option></select></div>
+<div><button id="save" class="primary">Export CSV</button> <label class="file">Resume<input id="load" type="file" accept=".csv"></label></div></div>
+<small id="status"></small><progress id="meter"></progress>
+<section><small id="counter"></small><h2 id="title"></h2>
+<label for="rel">1. Is this relevant?</label><select id="rel"></select>
+<label for="dir">2. What is the effect on physical supply?</label><select id="dir"></select>
+<label for="lang">3. How does the financial language read?</label><select id="lang"></select>
+<div class="bar"><button id="prev">Previous</button><button id="todo">First unfinished</button><button id="next" class="primary">Next</button></div></section>
+<footer><small>Export each set before closing. Answers stay in memory until the tab closes. No information is sent anywhere.</small><p id="message" role="status"></p></footer>
+</main>
+<script>
+const items=/*ITEMS*/[], $=id=>document.getElementById(id), state={},fields=['rel','dir','lang'],
+choices=[['yes','no','unsure'],['disruption','relief','both','unclear','na'],['positive','negative','neutral','mixed','unsure']];
+let i=0,part,answers,key;
+const ok=v=>v&&v.every(a=>a)&&((v[0]==='yes')===(v[1]!=='na'));
+fields.forEach((id,n)=>{['',...choices[n]].forEach(v=>$(id).add(new Option(v==='na'?'N/A':v||'Choose',v)));
+$(id).onchange=()=>{if(id==='rel')$('dir').value=$('rel').value==='yes'?'':'na';answers[part[i].id]=fields.map(k=>$(k).value);update()}});
+function update(){let n=part.filter(o=>ok(answers[o.id])).length;
+$('meter').max=part.length;$('meter').value=n;$('status').textContent=n+' of '+part.length+' complete';
+$('dir').disabled=$('rel').value!=='yes';$('message').textContent=n===part.length?'Set complete. Export this CSV.':''}
+function show(j){i=j;let o=part[i];$('counter').textContent='Item '+(i+1)+' of '+part.length+'   /   '+o.id;
+$('title').textContent=o.title;fields.forEach((k,n)=>$(k).value=(answers[o.id]||[])[n]||'');
+$('prev').disabled=i===0;$('next').disabled=i===part.length-1;update()}
+function start(){part=items.filter(x=>x.group===$('phase').value);key=$('reader').value+'_'+$('phase').value;answers=state[key]??={};show(0)}
+$('phase').onchange=start;$('reader').onchange=start;$('next').onclick=()=>show(i+1);$('prev').onclick=()=>show(i-1);
+$('todo').onclick=()=>{let m=part.findIndex(o=>!ok(answers[o.id]));if(m>=0)show(m)};
+const head='id,group,reader,relevant,direction,language';
+$('save').onclick=()=>{let lines=[head,...part.map(o=>[o.id,o.group,$('reader').value,...(answers[o.id]||['','',''])].join(','))];
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/csv'}));a.download=key+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('load').onchange=async e=>{try{let rows=(await e.target.files[0].text()).trim().split(/\r?\n/);
+if(rows.shift()!==head||rows.length!==part.length)throw Error();let data={};
+rows.forEach((line,n)=>{let [id,g,r,...v]=line.split(',');if(id!==part[n].id||r+'_'+g!==key||v.length!==3||v.some((x,j)=>x&&!choices[j].includes(x)))throw Error();data[id]=v});
+if(Object.keys(answers).length&&!confirm('Replace this set with the saved answers?'))return;
+answers=state[key]=data;show(0);$('todo').click()}catch{$('message').textContent='Choose the matching reader, set and exported CSV.'}finally{e.target.value=''}};
+start();
+</script></html>
