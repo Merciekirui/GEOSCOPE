@@ -1,0 +1,17 @@
+input/
+results/
+tmp/
+replay*/
+*.zip
+*.pdf
+*.csv
+!sources.csv
+!kenya_sources.csv
+acquire/full/
+acquire/raw/
+acquire/gkg/
+*.onnx
+*.pyc
+__pycache__/
+.venv/
+review.html

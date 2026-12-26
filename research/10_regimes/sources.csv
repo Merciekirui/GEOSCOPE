@@ -1,0 +1,16 @@
+series,name,provider,url,frequency,unit
+CBK_long,Long USD/KES history,CBK via Frankfurter,https://api.frankfurter.dev/v2/rates?base=USD&quotes=KES&from=2015-01-01&to=2026-12-23&providers=CBK,Indicative business days,values
+DCOILBRENTEU,Brent spot,US EIA via FRED,https://fred.stlouisfed.org/series/DCOILBRENTEU,Daily,values
+DCOILWTICO,WTI crude,EIA via FRED,https://fred.stlouisfed.org/series/DCOILWTICO,Daily,USD per barrel
+DEXINUS,India,Federal Reserve via FRED,https://fred.stlouisfed.org/series/DEXINUS,Business days,Local units per USD
+DEXJPUS,Japan,Federal Reserve via FRED,https://fred.stlouisfed.org/series/DEXJPUS,Business days,Local units per USD
+DEXSFUS,South Africa,Federal Reserve via FRED,https://fred.stlouisfed.org/series/DEXSFUS,Business days,Local units per USD
+DEXUSEU,Emu Members,Federal Reserve via FRED,https://fred.stlouisfed.org/series/DEXUSEU,Business days,USD per local unit
+DTWEXBGS,Broad US dollar index,Federal Reserve via FRED,https://fred.stlouisfed.org/series/DTWEXBGS,Daily,values
+Forexite,XAU/USD candidate,Forexite,https://www.forexite.com/free_forex_quotes/forex_history_arhiv.html,"Minute input, daily selection",values
+SP500,S&P 500,S&P DJI via FRED,https://fred.stlouisfed.org/series/SP500,Daily,Restricted price index
+US10Y,US 10-year yield,US Treasury,https://home.treasury.gov/resource-center/data-chart-center/interest-rates,Reported sessions,Percent
+NASI_short,Nairobi All Share Index,KenyaStocks,https://kenyastocks.co.ke/index/nasi,Observed dates,Index
+GKG,Global Knowledge Graph,GDELT,https://www.gdeltproject.org/data.html,15 minutes,Metadata
+GPRD,Daily geopolitical risk,Caldara and Iacoviello,https://www.matteoiacoviello.com/gpr.htm,Daily,Index
+FiQA,Financial headlines test subset,FiQA 2018 via pauri32,https://huggingface.co/datasets/pauri32/fiqa-2018,Static,Signed reference score
