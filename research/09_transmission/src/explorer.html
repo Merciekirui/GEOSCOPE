@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEOSCOPE | Brent and cross-market risk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#103349;font:17px/1.5 system-ui,sans-serif}main{width:min(1080px,95%);margin:24px auto 65px}article,header{padding:clamp(14px,3vw,30px);background:white;border-radius:14px;margin:14px 0}header{background:#103349;color:white}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,39px)}h2{font-size:22px}header small{font-weight:700;letter-spacing:2px;color:#95e4cf}label{display:grid;gap:4px;font-weight:600}select,button{font:inherit;border:1px solid #71939d;color:inherit;background:white;border-radius:6px;padding:9px 12px;cursor:pointer}button:hover,button.active{background:#00695f;color:white}button:disabled{opacity:.45;cursor:default}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#metrics div{background:#e3f3ee;border-radius:9px;padding:13px}strong{display:block;font-size:27px}#metrics div:nth-child(3){background:#103349;color:white}.small{font-size:15px;color:#3d5d6a;margin:10px 0}.scroll{overflow:auto}table{border-spacing:4px;width:100%;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}th,td{padding:10px 7px;border-radius:4px}th:first-child{text-align:left;position:sticky;left:0;background:white}td:focus{outline:3px solid #bf5824}#detail{padding:12px;background:#fff1df;border-radius:6px}svg{width:100%;display:block;min-width:530px}.key{font-weight:650;display:flex;gap:25px}input{width:100%;accent-color:#007263}footer{font-size:15px;padding:8px}
+@media(max-width:650px){#metrics{grid-template-columns:1fr 1fr}label,select{width:100%;min-width:0}body{font-size:16px}th,td{padding:6px;font-size:14px}article{padding:12px}}
+</style><main>
+<header><small>GEOSCOPE / 09 &nbsp; • &nbsp; 2026</small><h1>Where did Brent volatility show up?</h1>Explore each Friday’s estimates. The network tracks shared variation in the size of market moves. Common news can affect several markets at once.</header>
+<article><div class="row"><label>Fixed panel<select id="panel"></select></label><label>Forecast horizon<select id="h"><option value="1">1 week</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label><label>Week ending<select id="date"></select></label></div>
+<div id="limits" class="small"></div><div id="keys" class="row"></div></article>
+<article><h2 id="when"></h2><div id="metrics" aria-live="polite"></div>
+<p class="small">Outward sums Brent’s shares in other markets. Inward sums their shares in Brent. Net equals outward less inward, in points. System connectedness averages all markets’ external shares.</p>
+<div class="key"><span style="color:#00695f">━ Outward</span><span style="color:#a0431f">┄ Inward</span></div><div class="scroll" id="plot"></div>
+<input id="slide" type="range" min="0" aria-label="Move through eligible Fridays"><p class="small">Move the slider to inspect the selected week. Adjacent estimates share 103 of 104 weeks. Compare dates within one panel.</p></article>
+<article><h2>Which markets shared forecast uncertainty?</h2><p>Read across a row for the receiving market. The columns identify the sources. Each row totals 100% before rounding. Select a cell for its interpretation.</p><div class="scroll"><table id="matrix"></table></div><p id="detail" aria-live="polite"></p>
+<p class="small">Grey marks each market’s own share. Deeper green indicates a larger external share. The colour saturates at 20%. The displayed values retain the full scale.</p></article>
+<article><h2>How to read the estimates</h2><p>Each weekly observation averages absolute daily changes. Yields use basis points. Other series use percentage moves. Every market must contribute a valid change in every week. A one-lag vector autoregression estimates the relationships over 104 weeks.</p>
+<p>NASI is the Nairobi All Share Index. USDKES, ZAR, INR, EUR and JPY are currency units per US dollar. US10Y is the US ten-year Treasury yield. Gold uses a Forexite quote. SP500 is the S&amp;P 500 price index. WTI and Brent are spot crude benchmarks.</p>
+<p>Generalised variance shares include same-week co-movement. They cannot identify the effect of an isolated supply shock or establish next-day forecast gains.</p></article>
+<footer>Mercy Chepkorir · Private research review · 25 December 2026 · EIA, FRED, S&amp;P DJI, US Treasury, Wanjawa, CBK via Frankfurter, Federal Reserve H.10 and Forexite.</footer></main>
+<script>
+const data=__JSON__,el=id=>document.getElementById(id),panel=el('panel'),date=el('date'),h=el('h'),slider=el('slide')
+const labels={Six:'Six markets including Nairobi',Five:'Five markets excluding NASI',FX:'Currencies, yield and two oils',Nairobi:'Nairobi, shilling, yield and Brent',ExGold:'Five markets excluding gold'}
+const stops={'2026-02-27':'27 Feb','2026-03-27':'27 Mar','2026-06-26':'26 Jun','2026-12-18':'18 Dec'}
+const fmt=d=>new Date(d+'T12:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+let days,model
+for(const p of Object.keys(data))panel.add(new Option(labels[p],p))
+function switchPanel(){
+ const keep=date.value||'2026-03-27'
+ model=data[panel.value];days=Object.keys(model.weeks);date.replaceChildren()
+ for(const d of days)date.add(new Option(fmt(d),d))
+ date.value=days.includes(keep)?keep:days.at(-1);slider.max=days.length-1
+ el('limits').textContent=days.length+' estimates from '+fmt(days[0])+' to '+fmt(days.at(-1))+'. '+(model.names.includes('NASI')?'Nairobi’s historical series ends in June.':'This panel has its own membership and scale.')
+ el('keys').replaceChildren()
+ for(const [d,title] of Object.entries(stops)){let b=document.createElement('button');b.textContent=title;b.value=d;b.disabled=!days.includes(d);b.onclick=()=>{date.value=d;draw()};el('keys').append(b)}
+ draw()
+}
+function draw(){
+ let idx=days.indexOf(date.value);slider.value=idx
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('active',date.value===b.value))
+ let series=days.map(d=>model.weeks[d][h.value]),{v,m}=series[idx],names=model.names
+ el('when').textContent='Brent · '+fmt(date.value)
+ el('metrics').innerHTML=['Outward','Inward','Net','System'].map((l,i)=>'<div>'+l+'<strong>'+v[i].toFixed(2)+(i===3?'%':'')+'</strong></div>').join('')
+ let max=Math.ceil(Math.max(...series.flatMap(s=>s.v.slice(0,2)))/5)*5
+ let X=i=>48+825*i/Math.max(1,days.length-1),Y=y=>204-180*y/max
+ let svg='<svg viewBox="0 0 925 242" role="img" aria-label="Outward and inward sums by week, in points">'
+ for(let i=0;i<=4;i++){let v=i*max/4;svg+='<path d="M48 '+Y(v)+'H873" stroke="#d2e1e2"/><text x="41" y="'+(Y(v)+5)+'" text-anchor="end">'+Number(v.toFixed(2))+'</text>'}
+ for(let i of [0,1]){let c=i?'#a0431f':'#00695f';svg+='<polyline fill="none" stroke="'+c+'" stroke-width="3" stroke-dasharray="'+(i?'8 4':'none')+'" points="'+series.map((z,j)=>X(j)+','+Y(z.v[i])).join(' ')+'"/><circle r="5" fill="'+c+'" cx="'+X(idx)+'" cy="'+Y(v[i])+'"/>'}
+ svg+='<path d="M'+X(idx)+' 12V205" stroke="#103349" stroke-dasharray="4 4"/>'
+ for(let i of [0,...[1,2,3].map(j=>Math.round((days.length-1)*j/4)),days.length-1])svg+='<text x="'+X(i)+'" y="230" text-anchor="middle">'+fmt(days[i]).slice(0,-5)+'</text>'
+ el('plot').innerHTML=svg+'</svg>'
+ let tbl=el('matrix');tbl.innerHTML='<tr><th>Receiver</th>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr>'
+ function explain(i,j){el('detail').textContent=names[i]+' receives '+m[i][j].toFixed(2)+'% of its '+h.value+'-week forecast error variance from '+(i===j?'its own innovations':names[j]+' innovations')+' in this model.'}
+ m.forEach((row,i)=>{let tr=tbl.insertRow();tr.innerHTML='<th scope="row">'+names[i]+'</th>';row.forEach((f,j)=>{let cell=tr.insertCell(),u=Math.min(1,f/20);cell.textContent=f.toFixed(2);cell.tabIndex=0;cell.style.background=i===j?'#e6ebef':'hsl(166 59% '+(96-u*72)+'%)';cell.style.color=i!==j&&u>.68?'white':'#092e3e';cell.onclick=cell.onfocus=()=>explain(i,j)})})
+ explain(m.slice(1).map(r=>r[0]).indexOf(Math.max(...m.slice(1).map(r=>r[0])))+1,0)
+}
+panel.onchange=switchPanel;date.onchange=h.onchange=draw;slider.oninput=()=>{date.value=days[Number(slider.value)];draw()};switchPanel()
+</script></html>
