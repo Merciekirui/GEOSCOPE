@@ -1,0 +1,100 @@
+"""Produce an auditable research sample of GKG title metadata. Run after download.py."""
+import offline
+import os
+os.environ['OPENBLAS_NUM_THREADS']='1'
+os.environ['RAYON_NUM_THREADS']='2'
+import sqlite3
+from urllib.parse import parse_qsl,urlencode
+def key(url):
+ u=urlsplit(url)
+ args=[(k,v) for k,v in parse_qsl(u.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in ('fbclid','gclid')]
+ return u.netloc.lower().removeprefix('www.')+u.path.rstrip('/')+'?'+urlencode(sorted(args))
+
+
+
+from pathlib import Path
+import json, re, hashlib
+import numpy as np
+import pandas as pd
+from langid.langid import LanguageIdentifier,model
+from urllib.parse import urlsplit
+import onnxruntime as ort
+ort.disable_telemetry_events()
+from tokenizers import Tokenizer
+G=Path('gkg')
+D=Path('data')
+D.mkdir(exist_ok=True)
+for r in pd.read_csv('../data/model_hashes.csv').itertuples():
+ assert hashlib.sha256((Path('raw')/r.file).read_bytes()).hexdigest()==r.sha256
+def gather():
+ batches=[]; stories=[]
+ for ts in sorted(x.stem for x in G.glob("*.json")):
+  p=G/(ts+'.json')
+  if not p.exists():continue
+  g=json.loads(p.read_text())
+  titles=g.pop('candidates')
+  assert g['batch']==ts
+  if g['status']!='ok':
+   g['titles']=g['records']=None
+  g['keywords']=len(titles) if g['status']=='ok' else None
+  batches.append(g)
+  for row in titles:stories.append([ts]+row)
+ b=pd.DataFrame(batches)
+ assert len(b)==571 and b.status.eq('ok').all()
+ b['date']=pd.to_datetime(b.batch,format='%Y%m%d%H%M%S').dt.strftime('%Y-%m-%d')
+ c=sqlite3.connect('file:GEOSCOPE.sqlite?mode=ro',uri=True)
+ old=pd.read_sql('select date,batch,records,titles,sha256,source from batches where ok=1',c)
+ old=old[old.date.isin(b.date)]
+ b=pd.concat([old,b[old.columns]]).sort_values('batch')
+ assert b.batch.is_unique and b.groupby('date').size().eq(96).all()
+ b.to_csv('../data/new_batches.csv',index=False)
+ stories+=pd.read_sql("select batch,record,source,title,url,document_tone,publisher_tag from headlines where date in ('2026-02-25','2026-03-04','2026-03-11','2026-03-31','2026-04-03')",c).values.tolist()
+ n=pd.DataFrame(stories,columns=['batch','record','source','title','url','document_tone','publisher_tag'])
+ assert n.record.is_unique
+ return n.sort_values(["batch","record"])
+def score():
+ n=gather()
+ # A title match is only a candidate. Save rejected items as negative controls for review.
+ words=r'\b(?:iran\w*|iraq\w*|war|wars|conflict|sanction\w*|supply|supplies|shipping|shipments?|tankers?|chokepoint|port|export\w*|pipeline\w*|hormuz|opec|russia\w*|ukrain\w*|attacks?|strikes?|blockade|gulf|middle east|strait|disruption\w*|ceasefire|outage\w*|embargo|red sea|saudi|output|production|invasion|refiner\w*|geopolitic\w*|libya|venezuela\w*)\b'
+ other=r'\b(?:palm|olive|edible|sunflower|vegetable|soybean|canola|cooking|coconut|fish|essential|hair|castor|seed) oils?\b'
+ n['supply_match']=n.title.str.contains(words,case=False)&~n.title.str.contains(other,case=False)
+ n['title_key']=n.title.str.lower().str.replace(r'[^\w]+',' ',regex=True).str.strip().map(lambda s:hashlib.sha256(s.encode()).hexdigest())
+ t=pd.to_datetime(n.batch,format='%Y%m%d%H%M%S',utc=True)
+ pub=pd.to_datetime(n.publisher_tag,format='%Y%m%d%H%M%S',utc=True,errors='coerce')
+ n['time_flag']=np.select([pub.isna(),pub>t],['missing or invalid','after batch'],default='not later, unverified')
+ n['date']=t.dt.strftime('%Y-%m-%d')
+ n['url_key']=n.url.map(key)
+ n['repeat']=n.duplicated(['date','title_key'])|n.duplicated(['date','url_key'])
+ li=LanguageIdentifier.from_modelstring(model,norm_probs=True)
+ labels={t:li.classify(t) for t in n.title.unique()}
+ n['lang']=[labels[t][0] for t in n.title]
+ n['lang_conf']=[round(labels[t][1],6) for t in n.title]
+ n.to_csv(D/'Headlines.csv',index=False)
+ # Score only screened English headlines once. Quantisation depends on batch shape, so fix the ordering.
+ good=n[(n.lang=='en') & n.supply_match & ~n.repeat & (n.lang_conf>=.9)].sort_values('record')
+ print(len(n),len(good),flush=True)
+ cfg=json.load(open('raw/hfcon'))
+ assert cfg['id2label']=={'0':'positive','1':'negative','2':'neutral'}
+ tokenizer=Tokenizer.from_file('raw/hftok')
+ tokenizer.enable_truncation(max_length=128)
+ tokenizer.enable_padding()
+ opt=ort.SessionOptions()
+ opt.intra_op_num_threads=3
+ ses=ort.InferenceSession('raw/hfq',opt,providers=['CPUExecutionProvider'])
+ probs=[]
+ for i in range(0,len(good),16):
+  tokens=tokenizer.encode_batch(good.title.iloc[i:i+16].tolist())
+  inputs={k:np.array([getattr(t,v) for t in tokens],dtype=np.int64) for k,v in [('input_ids','ids'),('attention_mask','attention_mask'),('token_type_ids','type_ids')]}
+  z=ses.run(None,inputs)[0].astype(float)
+  a=np.exp(z-z.max(axis=1,keepdims=True))
+  probs.extend(a/a.sum(axis=1,keepdims=True))
+ result=pd.DataFrame(probs,columns=['positive','negative','neutral'])
+ result.insert(0,'record',good.record.values)
+ result['signed']=result.positive-result.negative
+ n=n.merge(result,how='left',on='record',validate='1:1')
+ n['candidate']=n.signed.notna().astype(int)
+ n['within_day_repeat']=n['repeat'].astype(int)
+ n['supply_match']=n.supply_match.astype(int)
+ n[pd.read_csv('../data/base_news.csv',nrows=0).columns].to_csv('../data/new_news.csv',index=False)
+ print('scored',len(result))
+if __name__=='__main__':score()
