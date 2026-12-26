@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GEOSCOPE | Sentiment and market regimes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#14354a;font:17px/1.48 system-ui, sans-serif}main{width:min(96%,1040px);margin:22px auto 60px}header,section{padding:clamp(14px,3vw,29px);background:white;border-radius:14px;margin-bottom:14px}header{background:#103349;color:white}header small{color:#94ebd6;letter-spacing:2px;font-weight:750}h1{font-size:clamp(25px,4vw,38px)}h1,h2,p{margin:0 0 9px}h2{font-size:23px}label{display:grid;font-weight:620;gap:5px}select{color:inherit;background:white;border:1px solid #7c949d;border-radius:7px;font:inherit;padding:8px;max-width:100%}.row{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.scroll{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 12px}tr:nth-child(even){background:#eef5f7}th:first-child{text-align:left}tr:first-child{color:white;background:#163b51}.note{background:#fff0df;padding:13px;border-radius:6px;margin:12px 0}.sub{font-size:15px;color:#455e70;margin-top:9px}.teal{color:#006754;font-weight:700}.red{color:#9d3b19;font-weight:700}#chart{height:145px;display:flex;gap:2px;align-items:end;margin:22px 0 0;border-bottom:1px solid #aac6c9;background:linear-gradient(transparent 49.5%,#c7d8db 50%,transparent 50.5%)}#chart button{border:0;border-radius:3px 3px 0 0;cursor:pointer;padding:0;flex:1;min-height:4px}button:focus,button.active{outline:3px solid #152f42;outline-offset:1px}input{width:100%;accent-color:#146350}#months{display:flex;justify-content:space-between;font-size:14px}#detail{padding:14px;background:#e2f3ef;border-radius:7px;margin:10px 0}footer{padding:8px;font-size:14px}.bars{display:grid;grid-template-columns:110px 1fr;gap:7px;margin:12px 0}.bars b{align-self:center}.bar{height:23px;background:#eff4f5;display:flex;align-items:center;font-size:14px;gap:6px}.bar i{display:block;height:12px;border-radius:0 8px 8px 0}#links{margin:18px 0} @media(max-width:560px){label{width:100%}select{width:100%;min-width:0}td,th{padding:7px;font-size:14px}body{font-size:16px}#chart{gap:1px}.bars{grid-template-columns:82px 1fr;font-size:14px}}
+</style>
+<main><header><small>GEOSCOPE / PHASE 10</small><h1>When does oil risk travel?</h1>Compare the weekly state of Brent, the share of risk linked to oil and the daily value of adding Brent to a forecast.</header>
+<section><h2>1 &nbsp; When was Brent in a high-volatility state?</h2>
+<p>Bar height shows the filtered probability of the high state after observing each week. The centre line marks 50%. Colour shows the week’s relative news tone.</p>
+<span class="red">Lower tone</span> &nbsp; <span class="teal">Higher tone</span>
+<div id="chart"></div><div id="months"><span>2 Jan</span><span>27 Mar</span><span>26 Jun</span><span>25 Sep</span><span>18 Dec</span></div>
+<input type="range" min="0" value="8" id="week" aria-label="Week in 2026">
+<div id="detail" aria-live="polite"></div><div class="sub">Select a bar or use the slider. The two-state model was fitted through 2025. Its probability describes the week just observed. News tone does not enter this model.</div></section>
+<section><h2>2 &nbsp; How did the network change with tone?</h2>
+<p>These estimates pool consecutive week pairs across multiple years. The lower and higher groups use the 2022 and 2023 median. Both groups can contain negative language.</p>
+<div class="row"><label>Market panel<select id="panel"></select></label><label>Specification<select id="spec"><option value="main">Document tone</option><option value="cap95">Capped moves</option><option value="headlines">FinBERT headlines</option></select></label><label>Horizon<select id="hz"><option value="1">1 week</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label></div>
+<div id="span" class="sub"></div><div class="scroll"><table id="nets"></table></div>
+<p class="sub">Outward sums Brent’s contributions to other markets. Inward sums the contributions to Brent from the others. Net equals outward less inward in points. Negative net means Brent received more than it transmitted.</p>
+<h3>Brent’s estimated share of each market’s forecast error variance</h3>
+<div class="red">Upper bar · lower tone</div><div class="teal">Lower bar · higher tone</div><div id="links"></div><p class="note">Switch to FinBERT or cap large moves to see how sensitive the result is. Each horizon holds the selected state fixed. These comparisons cannot isolate a causal shock.</p></section>
+<section><h2>3 &nbsp; Was earlier information more useful on unusually negative days?</h2>
+<div class="row"><label>Target<select id="target"></select></label><label>Evaluation year<select id="year"><option>2026</option><option>2025</option><option>2024</option></select></label></div>
+<div id="test"></div><div class="scroll"><table id="models"></table></div>
+<p class="sub">Positive gains mean lower mean absolute error. The first comparison adds tone for Brent or adds an earlier Brent move for other markets. Threshold adds the lower-tenth indicator and its interaction with Brent’s move. The hybrid adds a forest trained on ridge residuals.</p></section>
+<section><h2>4 &nbsp; The shilling benchmark changed the interpretation</h2><p>Across 231 matched USD/KES dates in 2026, the hybrid lowered error by 18.29% relative to ridge. The rolling median still beat both. This follow-up comparison was chosen after the original results.</p>
+<div class="scroll"><table id="kes"></table></div><p class="sub">The 22-move median uses only earlier valid shilling observations. Errors are in percentage points. Smaller values are better.</p></section>
+<footer>Mercy Chepkorir · 26 December 2026 · Private research review · EIA, S&amp;P DJI via FRED, Treasury, CBK via Frankfurter, Wanjawa, Forexite, H.10 and GDELT. The daily sample uses a single issue per anchor. Verified full-day tests remain open.</footer></main>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),names={Core:'Five including Nairobi',Six:'Six including gold',Kenya:'Kenya, Brent and US yield',Extended:'Currencies, yield and oils',NASI:'NASI',USDKES:'USD/KES',SP500:'S&P 500',US10Y:'US 10Y',Brent:'Brent',Gold:'Gold'},fix=(n,k=2)=>n==null?'Unavailable':n.toFixed(k)
+let week=el('week');week.max=d.w.length-1
+for(let [i,w] of d.w.entries()){let b=document.createElement('button');b.style.height=(w.probability*100)+'%';b.style.background=w.tone_state=='lower'?'#ae4c24':'#007461';b.title=w.end+' · '+fix(w.probability*100,1)+'%';b.setAttribute('aria-label',b.title);b.onclick=()=>{week.value=i;week.oninput()};el('chart').append(b)}
+week.oninput=()=>{let x=d.w[week.value];el('detail').textContent=x.end+'   |   High state probability '+fix(100*x.probability,2)+'%   |   Mean absolute move '+fix(x.move)+'%   |   Tone '+fix(x.tone)+' ('+x.tone_state+')';Array.from(el('chart').children).forEach((b,i)=>b.classList.toggle('active',i==week.value))};week.oninput()
+function options(id,a){for(let x of new Set(a))el(id).add(new Option(names[x]||x,x))}
+options('panel',d.n.map(r=>r.panel));options('target',d.c.map(r=>r.market))
+function table(id,rows){el(id).innerHTML=rows.map((row,i)=>'<tr>'+row.map((v,j)=>i*j?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')}
+function network(){
+ const pick=r=>r.panel==el('panel').value&&r.spec==el('spec').value&&r.horizon==el('hz').value
+ let a=d.n.filter(pick),b=d.e.filter(pick)
+ el('span').textContent=a.map(r=>r.state+' · '+r.first+' to '+r.last).join('   |   ')
+ table('nets',[['Tone','Pairs','Outward','Inward','Net','System'],...a.map(r=>[r.state,r.pairs,fix(r.outward),fix(r.inward),fix(r.net),fix(r.total)+'%'])])
+ const max=Math.max(1,...b.map(r=>r.share))
+ el('links').innerHTML=[...new Set(b.map(r=>r.receiver))].map(k=>'<div class="bars"><b>'+(names[k]||k)+'</b><div>'+b.filter(r=>r.receiver==k).map(r=>'<div class="bar"><i style="width:'+r.share/max*67+'%;background:'+(r.state=='lower'?'#ae4c24':'#007461')+'"></i>'+fix(r.share)+'%</div>').join('')+'</div></div>').join('')
+}
+for(let id of ['panel','spec','hz'])el(id).onchange=network;network()
+function daily(){
+ let k=el('target').value,yes=r=>r.market==k&&r.year==el('year').value,r=d.c.find(yes)
+ if(!r){el('test').textContent='Insufficient training history for this year.';el('models').innerHTML='';return}
+ let unit=k=='US10Y'?'basis points':'percentage points'
+ el('test').innerHTML='<p>Adding '+(k=='Brent'?'document tone to Brent':'Brent to '+names[k])+' · '+r.n+' matched forecasts. The most negative tenth of training tone defines the threshold.</p><p>Mean error reduction on unusually negative days ('+r.tail+'): '+fix(r.gain_tail,6)+'. Other covered days ('+r.other+'): '+fix(r.gain_other,6)+'.</p><p class="note">'+(r.enough?'Difference '+fix(r.estimate,6)+' '+unit+'. 95% interval '+fix(r.lo,6)+' to '+fix(r.hi,6)+'. '+(k=='Brent'?'One-sided':'Holm-adjusted')+' p = '+fix(r.holm,3)+'.':'Insufficient group counts. Each group needs at least 20 dates.')+'</p>'
+ let titles={increment:'Added information vs base',threshold:'Threshold vs additive',hybrid:'Hybrid vs additive',hybrid_threshold:'Threshold hybrid vs hybrid'}
+ table('models',[['Comparison','Base error','New error','Gain'],...d.s.filter(yes).map(x=>[titles[x.model],fix(x.base,5),fix(x.extended,5),fix(x.gain_pct,3)+'%'])])
+}
+el('target').onchange=el('year').onchange=daily;daily()
+let ks=d.k,labels={median:'Median of 22 moves',own:'Shilling history only',no_tone:'Hybrid without tone',no_oil:'Hybrid without Brent'}
+table('kes',[['Model','Mean absolute error'],...ks.map(r=>[labels[r.comparison],fix(r.comparison_mae,5)]),['Full hybrid',fix(ks[0].full_mae,5)],['Ridge with Brent and tone',fix(d.s.find(r=>r.market=='USDKES'&&r.year==2026&&r.model=='hybrid').base,5)]])
+</script></html>
