@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><title>GEOSCOPE | Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{background:#d9e3e6;color:#142f3d;margin:0;font:16px/1.45 'Lato',Arial,sans-serif}
+section{width:210mm;height:296.8mm;margin:16px auto;background:#fff;position:relative;break-after:page;padding:13mm 17mm 18mm}
+section:last-child{break-after:auto}header,footer{font:700 12px/1.5 'Lato',Arial;letter-spacing:1.45px;text-transform:uppercase;display:flex;justify-content:space-between;color:#076c62;border-bottom:1px solid #99b5b2;padding-bottom:12px;margin-bottom:28px}footer{position:absolute;bottom:12mm;left:17mm;right:17mm;border-top:1px solid #bbcfcf;border-bottom:0;padding:11px 0 0;margin:0;color:#546e78;letter-spacing:1px}
+h1,h2{font:normal 35px/1.15 Lora,Georgia,serif;letter-spacing:-.65px;margin:0 0 20px;color:#092d41}
+h1{font-size:40px}h3{font:bold 20px/1.23 Lato,Arial;color:#115350;margin:23px 0 8px}
+p{margin:0 0 13px}aside{border-left:4px solid #107969;padding:13px 18px;background:#eaf5f1;margin:16px 0}
+.by,figcaption,.source{font-size:14px;line-height:1.38;color:#47616d}.by{font-weight:bold;font-size:16px;margin:16px 0 24px}.lead{font:normal 20px/1.36 Lora,Georgia,serif;color:#175759;margin:12px 0 17px}
+figure{margin:17px 0}img{width:100%;display:block;max-height:292px;object-fit:contain}figcaption{margin:7px 0}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%;margin:14px 0 10px}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #d3e2e1}th:first-child,td:first-child{text-align:left}th{color:white;background:#10394a}tr:nth-child(odd){background:#f0f5f6}
+.eq{font:normal 19px/1.38 Georgia,serif;color:#063f47;background:#f0f5f6;padding:10px 15px;text-align:center}
+a{color:#05665f;text-decoration:underline}.refs p{font-size:15px;line-height:1.36;margin-bottom:12px;padding-left:23px;text-indent:-23px}
+strong{color:#0b404b}.caps{color:#98421a;font-weight:bold;text-transform:uppercase;letter-spacing:1.45px;font-size:13px}
+section:nth-of-type(11){line-height:1.36}section:nth-of-type(11) h3{margin-top:16px}section:nth-of-type(6) table td{padding:5px 9px}section:nth-of-type(6) figure,section:nth-of-type(8) figure{margin:11px 0}section:nth-of-type(8) img{max-height:221px}section:nth-of-type(7),section:nth-of-type(8),section:nth-of-type(9){line-height:1.39}section:nth-of-type(7) h3{margin-top:18px}
+@media print{body{background:white}section{margin:0}*{print-color-adjust:exact}}
+</style>
+<section>
+<header>GEOSCOPE  /  Computational finance <span>Working paper  ·  26 December 2026</span></header>
+<h1>Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock</h1>
+<div class="by">Mercy Chepkorir &nbsp; · &nbsp; Independent research &nbsp; · &nbsp; Kenya</div>
+<div class="caps">Abstract</div>
+<p>Brent’s mean absolute daily return rose from 1.73% in January and February to 5.43% in March 2026. This study asks whether news available on an earlier date helped predict such movements and how oil risk co-moved with five other markets. It separates daily forecast comparisons from rolling estimates of weekly market dependence.</p>
+<p>On 243 matched 2026 forecasts, adding oil-related document tone to a ridge model with price history and news volume raised mean absolute error from 2.1326 to 2.1381 percentage points. The estimated saving was −0.0055 points, with a 95% block-bootstrap interval of −0.0145 to +0.0029. An alternative headline signal reduced error by 0.058%, with an interval that also included zero.</p>
+<p>In the six-market system, Brent’s net four-week connectedness rose from 8.39 points on 27 February to 17.86 on 27 March, then fell to 5.47 on 26 June. Gold and Nairobi equities accounted for the largest March shares attributed to Brent. Daily forecast gains from including earlier Brent movements were uncertain for the Kenyan shilling and negative for Nairobi equities.</p>
+<p>These results describe a retrospective archive experiment. No full news window met the original publication and scoring requirements. The network cannot identify a structural supply shock. A new evaluation with recorded information arrivals is needed to test real-time predictive value.</p>
+<h3>Research question</h3>
+<aside>To what extent can geopolitical news sentiment improve the prediction of crude oil price volatility, and how did oil market volatility propagate across global financial markets during the 2026 oil supply shock?</aside>
+<p class="source"><strong>Keywords</strong> &nbsp; Brent crude oil, news sentiment, volatility forecasting, connectedness, Kenyan shilling, Nairobi All Share Index.</p>
+</section>
+<section><header>01 &nbsp; Introduction <span>Research setting</span></header>
+<h2>A sharp price move poses two questions</h2>
+<p>The US Energy Information Administration (EIA, 2026) links the sharp rise in first-quarter crude prices to military action on 28 February and the subsequent disruption of shipping through the Strait of Hormuz. The EIA account supplies the event chronology. This study uses daily Brent spot prices rather than the futures quotations in that account.</p>
+<p>News about an interruption can coincide with a price movement even when it contains little information about tomorrow’s volatility. A second market can also react to the same news without responding directly to oil. The first question calls for a forecast made with earlier inputs. The second calls for evidence about the changing direction and size of market relationships.</p>
+<figure><img src="../figures/01_Brent.png" alt="Monthly average and median absolute Brent returns peak in March."><figcaption>Figure 1. Absolute daily Brent spot returns by endpoint month. The March median reached 5.37%. December includes valid movements through 22 December. Source: EIA via FRED, author’s calculations.</figcaption></figure>
+<h3>What counts as evidence?</h3>
+<p>The daily analysis asks whether error falls on the same dates when the model receives one additional input. A larger effect on unusually negative news days would support a conditional relationship. The weekly analysis asks how much of one market’s forecast error variance the model attributes to innovations in another market.</p>
+<p>Kenya provides a useful comparison within the same study. The exchange rate and the Nairobi All Share Index (NASI) differ in their observation calendars, market structure and available history. Separate estimates reveal differences that a single aggregate market score would obscure.</p>
+</section>
+<section><header>02 &nbsp; Literature and design <span>Hypotheses</span></header>
+<h2>What the news measure represents</h2>
+<p>Caldara and Iacoviello (2022) measure adverse geopolitical events through newspaper coverage. The intensity of discussion and its emotional direction are distinct. A rise in coverage may accompany worsening conditions, a negotiated settlement or uncertainty about the same event. This motivates a separate control for reporting volume.</p>
+<p>Gifuni (2026) constructs oil-specific sentiment and uncertainty indicators from a long news archive. The scope here is narrower. A single scheduled archive batch provides an observable sampling rule, but can miss most of a day’s reporting. The outcome is the size of the next daily move. Evidence about price direction does not settle this question.</p>
+<p>FinBERT adapts language modelling to financial sentiment (Araci, 2019). A producer’s improved earnings outlook can accompany a supply disruption that raises costs for importers. Financial language, physical supply direction and geopolitical relevance therefore require separate labels. The external event check uses the CrudeOilNews corpus of Lee et al. (2022).</p>
+<h3>Three linked comparisons</h3>
+<table><tr><th>Test</th><th>Forecast target</th><th>Evidence sought</th></tr>
+<tr><td>H1 · News</td><td>Next absolute Brent move</td><td>Lower error after adding tone</td></tr>
+<tr><td>H2 · Oil</td><td>Next destination move</td><td>Lower error after adding Brent</td></tr>
+<tr><td>H3 · Asymmetry</td><td>Difference in H2 savings</td><td>Greater savings in low-tone periods</td></tr></table>
+<p class="source">H2 and H3 each have five destinations. The study retains all eleven planned slots in its joint sensitivity test, even where inference is unavailable.</p>
+<h3>Scope of the evidence</h3>
+<p>The proposed tests required continuous rolling 24-hour news coverage available before the forecast cut-off. The archive failed this requirement. Throughout this paper H1, H2 and H3 denote the corresponding retrospective comparisons using a fixed issue. The original real-time hypotheses remain unresolved.</p>
+<p>The weekly analysis uses generalised innovations following Pesaran and Shin (1998) and a directional accounting of forecast variance following Diebold and Yilmaz (2011). The interpretation depends on the included markets, horizon and time window.</p>
+</section>
+<section><header>03 &nbsp; Data <span>Information sets</span></header>
+<h2>Observation dates and availability</h2>
+<p>The Brent history begins on 2 January 2015. At each forecast date the analysis reconstructs the most recent earlier edition from 621 archived releases. Each training label must have matured before refitting. The delivery date of an archive edition only approximates what an analyst could see during a trading session.</p>
+<table><tr><th>Series</th><th>Source used</th><th>2026 pairs</th><th>Last endpoint</th></tr>
+<tr><td>Brent spot</td><td>EIA via FRED / ALFRED</td><td>243</td><td>22 Dec</td></tr>
+<tr><td>USD/KES</td><td>CBK via Frankfurter</td><td>231</td><td>18 Dec</td></tr>
+<tr><td>NASI</td><td>Wanjawa, Mendeley Data</td><td>113</td><td>30 Jun</td></tr>
+<tr><td>S&amp;P 500</td><td>S&amp;P DJI via FRED</td><td>237</td><td>23 Dec</td></tr>
+<tr><td>US 10-year yield</td><td>US Treasury</td><td>244</td><td>23 Dec</td></tr>
+<tr><td>Gold, XAU/USD</td><td>Forexite quote proxy</td><td>249</td><td>23 Dec</td></tr></table>
+<p class="source">Table 1. Eligible paired forecasts. Endpoints refer to the final target date. Gold uses a 17:00 archive-clock quote. The Treasury target uses basis points. Other movements use percentage points.</p>
+<h3>News sampling and missingness</h3>
+<p>For each of 1,297 weekdays from 3 January 2022 to 22 December 2026, the design selects the previous calendar day’s 14:00 UTC GDELT Global Knowledge Graph batch. Monday uses Sunday’s batch. Of these, 1,282 were usable. Fourteen were unlisted and one could not be retrieved. A missing batch removes that forecast from the paired comparison.</p>
+<p>The screen requires an oil term and a supply or geopolitical term, excludes unrelated oils and requires English language confidence of at least 0.90. The pipeline removes repeated titles and canonical URLs within the batch. It averages document tone across retained items. The alternative headline score averages the positive probability less the negative probability from quantised FinBERT.</p>
+<p>Among 738 price forecasts in 2024–26, 725 had paired news inputs. The 13 lost matches all occurred in 2025. Of 243 matched 2026 dates, 221 had at least one screened item. The remaining 22 carry a quiet-file indicator and zero model tone. Such files describe the sample only. They say nothing about news outside that batch.</p>
+</section>
+<section><header>04 &nbsp; Estimation <span>Daily forecast protocol</span></header>
+<h2>Comparing forecasts on identical dates</h2>
+<p>Let P(t) denote the Brent spot quote on weekday t. The target is the magnitude of the simple return to the next grid weekday. A valid pair requires both endpoints. Friday to Monday is one interval. A missing quote breaks the return, and cross-year evaluation pairs are excluded.</p>
+<p class="eq">y(t+1) = 100 | P(t+1) / P(t) − 1 |</p>
+<p>This is a noisy proxy for volatility. It excludes intraday movement. For the yield, the outcome is 100 times the absolute difference between successive percentage yields. Observed Nairobi and Treasury session grids can miss unreported closures.</p>
+<h3>Models and forecast origin</h3>
+<p>Price rules range from a rolling median to ARCH-family variance filters, regressions on multiple lookback periods, tree ensembles and recurrent networks. Filters use a zero conditional mean and Gaussian conversion to the absolute-move scale. Forecasts account for the gap between the latest released price and the forecast endpoint. Delayed releases can make this gap several weekdays long.</p>
+<p>Estimation expands on the first weekday of each month. Training-only standardisation and validation on 2024–25 precede the 2026 exercise. The earlier validation selected XGBoost. The price hybrid averages its forecast with GARCH. The project subsequently examined 2026 outcomes, so those outcomes cannot provide a fresh confirmation.</p>
+<p>For H1, ridge regression with a unit penalty and an unpenalised intercept uses the latest absolute return, its five- and 22-move averages, log(1 + item count) and the quiet flag. The alternative adds document tone. H2 begins with destination history, news inputs including tone and the broad dollar move, then adds the last available absolute Brent move.</p>
+<h3>Measuring the difference</h3>
+<p class="eq">Gain (%) = 100 × (1 − MAE with added input / baseline MAE)</p>
+<p>The absolute error saving pairs observations before averaging. A positive gain favours the additional input. H3 subtracts the mean saving on other covered dates from the mean on dates at or below the training sample’s tenth percentile of tone. Each monthly fit updates this threshold. Quiet files enter the mean forecast test but stay outside this contrast.</p>
+</section>
+<section><header>05 &nbsp; Price benchmarks <span>Model stability</span></header>
+<h2>Which loss should decide the ranking?</h2>
+<p>Among 23 price-based rules, ARCH achieved the lowest 2026 mean absolute error (MAE). GARCH led on root mean squared error (RMSE), which penalises large misses more heavily. The exponentially weighted variance model (EWMA) led on QLIKE, which assesses positive variance forecasts against squared returns. Volatility proxies and scoring rules affect comparisons (Patton, 2011).</p>
+<table><tr><th>Selected forecasts</th><th>MAE</th><th>RMSE</th><th>QLIKE</th></tr>
+<tr><td>22-move median</td><td>2.2243</td><td>3.2266</td><td>4.6373</td></tr>
+<tr><td>ARCH</td><td><b>2.1078</b></td><td>3.1460</td><td>4.4958</td></tr>
+<tr><td>GARCH</td><td>2.1816</td><td><b>3.0800</b></td><td>4.1685</td></tr>
+<tr><td>EWMA</td><td>2.2657</td><td>3.0888</td><td><b>4.1658</b></td></tr>
+<tr><td>Extra Trees</td><td>2.1219</td><td>3.2015</td><td>5.0028</td></tr>
+<tr><td>XGBoost</td><td>2.1612</td><td>3.2161</td><td>5.0525</td></tr>
+<tr><td>XGBoost + GARCH</td><td>2.1349</td><td>3.1129</td><td>4.3765</td></tr></table>
+<p class="source">Table 2. All rows use 243 identical targets. Lower is better. MAE and RMSE are in percentage points. The public benchmarks table reports all 23 rules for each year.</p>
+<figure><img style="max-height:225px" src="../figures/02_Forecasts.png" alt="August accounts for 67% of the annual gain from XGBoost."><figcaption>Figure 2. Monthly sum of absolute errors for the 22-move median less those for XGBoost. Negative bars favour the 22-move median. The annual gain was 2.84% of the median’s MAE.</figcaption></figure>
+<p>XGBoost beat the reference in eight months. August alone supplied 67% of the net annual saving. The exploratory 66-move median achieved MAE of 2.1432, below XGBoost. ARCH trailed the 22-move median by 52.3% in 2024 and 37.1% in 2025. Neither ARCH nor XGBoost showed a significant 2026 MAE improvement after correction within its respective model family.</p>
+</section>
+<section><header>06 &nbsp; News results <span>H1 · Brent</span></header>
+<h2>Document tone raised forecast error slightly</h2>
+<p>Among 243 matched 2026 forecasts, the price-history ridge model produced MAE of 2.1296 points. Including volume and the quiet flag raised MAE to 2.1326. Adding document tone to that baseline raised it again to 2.1381. Replacing document tone with headline sentiment gave 2.1314. The headline model beat the volume baseline by a small margin but still trailed price history alone.</p>
+<table><tr><th>Additional feature</th><th>MAE gain</th><th>Saving in points</th><th>95% interval</th><th>p</th></tr>
+<tr><td>Count and quiet flag</td><td>−0.139%</td><td>−0.00297</td><td>−0.01815 to 0.01190</td><td>0.658</td></tr>
+<tr><td>Document tone</td><td>−0.258%</td><td>−0.00550</td><td>−0.01451 to 0.00291</td><td>0.887</td></tr>
+<tr><td>Headline FinBERT</td><td>+0.058%</td><td>+0.00125</td><td>−0.00212 to 0.00469</td><td>0.244</td></tr></table>
+<p class="source">Table 3. First row compares with price history. The other rows compare with price history plus volume and quiet status. The last row is exploratory. Intervals and one-sided probabilities use five-row circular blocks.</p>
+<h3>Delays and statistical uncertainty</h3>
+<p>With one, two and five extra weekdays of delay, the document-tone gains were −0.089%, +0.018% and −0.235%. Only one delay gave a positive estimate. Removing March left 221 forecasts with errors of 1.9740 points without tone and 1.9808 with it. The observed lack of improvement therefore extends beyond the disruption month.</p>
+<p>For each comparison the analysis draws 5,000 paired circular block samples of consecutive scored rows. Percentile intervals condition on fitted forecasts. One-sided probabilities compare the observed saving with a centred bootstrap distribution. Ten-row blocks gave a document-tone p-value of 0.868. Gaps compress calendar time, and both block choices may miss longer dependence.</p>
+<h3>Multiple comparisons</h3>
+<p>H1 stands alone in the protocol. H2 and H3 each use Holm’s correction across five markets (Holm, 1979). A further adjustment across all eleven slots yielded no rejection among ten eligible tests at 5%. The unavailable Nairobi H3 slot uses p = 1 only for adjustment. The unadjusted FinBERT comparison is outside this family.</p>
+<p>Separately, two-sided Diebold–Mariano tests of price-model loss differences use Bartlett long-run errors with ten lags (Diebold and Mariano, 1995). The adjusted MAE probabilities were 0.151 for ARCH and 1.000 for XGBoost against the rolling median.</p>
+</section>
+<section><header>07 &nbsp; Transmission <span>Weekly markets</span></header>
+<h2>Gold and Nairobi stood out in March</h2>
+<p>The model averages daily absolute movements within each Friday-labelled week, standardises the six series and fits a vector autoregression with one lag over 104 consecutive weeks. For each receiving market, generalised forecast error variance shares sum to 100%. The six markets are Brent and the five destinations in Table 1.</p>
+<p>Brent’s outward score sums the contributions of Brent to the five other markets. Its inward score sums the other markets’ contributions to Brent. Their difference is the net score. A positive value describes direction within the fitted system. The outward shares have different denominators.</p>
+<figure><img src="../figures/03_Transmission.png" alt="At four weeks the contribution attributed to Brent rose for gold and Nairobi, while it fell for the other three markets."><figcaption>Figure 3. Each destination’s four-week forecast error variance share attributed to Brent. The estimates refer to windows ending on the dates in the legend. NASI is the Nairobi All Share Index.</figcaption></figure>
+<p>Between 27 February and 27 March, the gold share rose from 6.77% to 16.12% and the NASI share from 6.22% to 10.39%. The S&amp;P 500 share fell from 10.03% to 6.06%. The shilling share fell from 2.68% to 1.38%. The aggregate increase therefore conceals differences across individual markets.</p>
+<h3>Changing the horizon</h3>
+<p>Net scores at four weeks were +8.39, +17.86 and +5.47 points in February, March and June respectively. On 27 March the one-week score was only +0.07, compared with +18.06 at eight weeks. At one week only contemporaneous covariance enters. At longer horizons lagged dynamics also contribute.</p>
+<p>The first two windows share 100 weeks. They do not provide independent event samples. Dropping NASI permits a separate five-market estimate through 18 December, when the four-week score was +8.94. The change in membership prevents a continuous six-market comparison.</p>
+</section>
+<section><header>08 &nbsp; Forecast transmission <span>H2 and H3</span></header>
+<h2>Can earlier Brent moves improve forecasts?</h2>
+<p>H2 compares the destination regression with and without the last available absolute Brent move. For destination prices the analysis uses only earlier observations. It excludes training outcomes within seven calendar days of refitting. This buffer reduces some timing risk but cannot confirm actual access to annual data files on the observation date.</p>
+<table><tr><th>Destination</th><th>Base MAE</th><th>With Brent</th><th>Gain</th><th>Adjusted p</th></tr>
+<tr><td>USD/KES</td><td>0.04117</td><td>0.04043</td><td>+1.810%</td><td>0.777</td></tr>
+<tr><td>NASI</td><td>0.44541</td><td>0.49862</td><td>−11.945%</td><td>1.000</td></tr>
+<tr><td>S&amp;P 500</td><td>0.48890</td><td>0.49000</td><td>−0.225%</td><td>1.000</td></tr>
+<tr><td>US 10-year yield</td><td>2.44468</td><td>2.44805</td><td>−0.138%</td><td>1.000</td></tr>
+<tr><td>Gold</td><td>0.85879</td><td>0.85881</td><td>−0.003%</td><td>1.000</td></tr></table>
+<p class="source">Table 4. One-sided tests for improvement, five-row blocks, Holm correction across five destinations. Use percentage gains across rows because the yield uses basis points and market calendars differ.</p>
+<h3>Kenyan results</h3>
+<p>The shilling estimate represents a saving of 0.000745 percentage points, with a 95% interval from −0.000651 to +0.002247. Delaying its own price inputs by two and five weekdays gave gains of 1.65% and 1.78%. For Nairobi equities these delays increased the error penalty to 14.59% and 14.72%.</p>
+<p>The Nairobi result is consistent with strong contemporaneous dependence and weak daily forecast value. The weekly model allocates variance within a joint system. The daily regression asks if a past oil move adds usable information beyond what the baseline already contains.</p>
+<h3>Low-tone observations</h3>
+<p>H3 requires 20 covered observations per group. Among USD/KES forecasts, 25 dates met the low-tone threshold and 186 fell in the other covered group. The difference in savings was +0.000028 points. Its interval ranged from −0.00265 to +0.00289. None of the four eligible markets showed a reliable increase in savings during low-tone periods.</p>
+<p>Nairobi had only 13 low-tone and 94 other covered observations. Reporting an inferential result for this contrast would violate the minimum sample rule. The missing comparison remains open.</p>
+</section>
+<section><header>09 &nbsp; Sensitivity <span>Alternative models and labels</span></header>
+<h2>Why the benchmark changes the conclusion</h2>
+<p>A second hybrid model fits a random forest to ridge residuals using the same destination inputs. In USD/KES it cut error by 18.29% against the same-input ridge. The adjusted p-value was 0.0036 across 18 secondary mean comparisons. This finding concerns the model’s functional form. It does not identify which input produced the improvement.</p>
+<table><tr><th>USD/KES comparator</th><th>2026 MAE</th><th>Full hybrid gain</th></tr>
+<tr><td>Ridge with the same inputs</td><td>0.04043</td><td>+18.29%</td></tr>
+<tr><td>Hybrid with own history only</td><td>0.03279</td><td>−0.74%</td></tr>
+<tr><td>Hybrid excluding tone</td><td>0.03263</td><td>−1.23%</td></tr>
+<tr><td>Hybrid excluding Brent</td><td>0.03306</td><td>+0.09%</td></tr>
+<tr><td>22-move rolling median</td><td>0.02930</td><td>−12.73%</td></tr></table>
+<p class="source">Table 5. The full hybrid had MAE of 0.03303 points on 231 dates. The final four comparisons followed inspection of the initial result. Their interpretation is exploratory.</p>
+<p>The rolling median beat the hybrid in every quarter. Switching from an unusually weak comparator to a simple one reverses the conclusion about practical forecasting performance. The removal of tone slightly improved the hybrid. A model comparison alone would have missed this distinction.</p>
+<h3>Changing the sentiment definition</h3>
+<p>A separate pooled system uses Brent, US equities, NASI, USD/KES and the US yield. It classifies origin weeks by the 2022–23 median covered tone. It retains consecutive week pairs and holds the group fixed over the forecast horizon. This system excludes gold and differs from the rolling five-market panel, which excludes NASI.</p>
+<p>At four weeks, Brent’s estimated net score was −11.16 points in lower-tone weeks and +1.13 in higher-tone weeks. Capping the largest movements at the 95th percentile changed the lower-tone score to −0.56. Grouping weeks by headline FinBERT instead produced +4.54 and +7.69 points. These estimates do not support a stable reversal of direction across sentiment regimes.</p>
+</section>
+<section><header>10 &nbsp; Discussion <span>Limits and implications</span></header>
+<h2>What the study can establish</h2>
+<p class="lead">The 2026 evidence supports a change in estimated market dependence. It does not establish that geopolitical tone provided a reliable forecasting advantage.</p>
+<p>The distinction matters for risk monitoring. A wider range of market outcomes may warrant attention even when a given text signal cannot reduce forecast loss. The sharp March rise, the lack of improvement from document tone and the weak shilling effect can coexist.</p>
+<p><strong>Geopolitical subset.</strong> Requiring an explicit geopolitical cue left 165 of 243 dates with matches. Rebuilding the volume baseline on this subset, document tone increased MAE by 0.069% and headline FinBERT reduced it by 0.011%. Both five-row intervals included zero. This post-hoc screen sharpens the definition but leaves the finding unchanged.</p>
+<h3>Can a sentiment classifier detect supply news?</h3>
+<p>The expanded archive contains 55 readable full UTC days and 15,852 screened items across selected dates. Only 29 readable days predate 2024. No complete window combines verified first publication with historical score readiness. These snapshots remain separate from the daily fixed-issue experiment.</p>
+<p>An external check used 2,811 deduplicated sentences from the CrudeOilNews gold subset after removing ambiguous-only cases and conflicting duplicates. Of 139 sentences with an asserted, affirmative negative-sentiment event, FinBERT marked 77 as negative. It marked 740 further sentences negative without that tag. Against this narrow event label, precision was 9.42% and recall 55.40%.</p>
+<p>The label measures a specific event. These percentages cannot establish accuracy on this project’s headlines. Two readers should independently label relevance, supply direction and language after a 40-item pilot. The 60-item blind evaluation and agreement estimates remain outstanding.</p>
+<h3>Next test and concluding assessment</h3>
+<p>Before examining a fresh period, freeze the feature set, publication cut-off, preferred comparison, loss and stopping rule. Record the publication, ingestion, scoring and forecast times in UTC. Require a minimum of 252 mature training pairs, 100 training dates with news and 60 matched evaluation dates. These minimums do not guarantee adequate power for a small effect.</p>
+<p>As a case study, GEOSCOPE documents the concentration of market links and the sensitivity of forecasting claims to model choice. A causal estimate would additionally require an independently identified supply innovation and controls for common demand or policy shocks. This study provides neither a structural attribution nor a trading recommendation.</p>
+</section>
+<section class="refs"><header>11 &nbsp; References <span>Evidence and access</span></header>
+<h2>References and data sources</h2>
+<p>Araci, D. (2019). <a href="https://arxiv.org/abs/1908.10063">FinBERT: Financial sentiment analysis with pre-trained language models</a>. arXiv, 1908.10063. The headline exercise used the <a href="https://huggingface.co/Xenova/finbert">quantised ONNX conversion</a>.</p>
+<p>Caldara, D., &amp; Iacoviello, M. (2022). <a href="https://doi.org/10.1257/aer.20191823">Measuring geopolitical risk</a>. American Economic Review, 112(4), 1194–1225.</p>
+<p>Diebold, F. X., &amp; Mariano, R. S. (1995). <a href="https://doi.org/10.1080/07350015.1995.10524599">Comparing predictive accuracy</a>. Journal of Business &amp; Economic Statistics, 13(3), 253–263.</p>
+<p>Diebold, F. X., &amp; Yilmaz, K. (2011). <a href="https://www.nber.org/papers/w17490">On the network topology of variance decompositions: Measuring the connectedness of financial firms</a>. NBER Working Paper 17490.</p>
+<p>Gifuni, L. (2026). <a href="https://doi.org/10.1016/j.ijforecast.2025.09.001">Whispers in the oil market: Exploring sentiment and uncertainty insights</a>. International Journal of Forecasting, 42(2), 587–601.</p>
+<p>Holm, S. (1979). <a href="https://www.jstor.org/stable/4615733">A simple sequentially rejective multiple test procedure</a>. Scandinavian Journal of Statistics, 6(2), 65–70.</p>
+<p>Lee, M., Soon, L.-K., Siew, E. G., &amp; Sugianto, L. F. (2022). <a href="https://aclanthology.org/2022.lrec-1.49/">CrudeOilNews: An annotated crude oil news corpus for event extraction</a>. Proceedings of LREC 2022. <a href="https://github.com/meisin/CrudeOilNews-Corpus/tree/9fa4cfc51b00e985e53f909919a9d4907a11ca8b">Archived corpus revision</a>.</p>
+<p>Patton, A. J. (2011). <a href="https://www.sciencedirect.com/science/article/pii/S030440761000076X">Volatility forecast comparison using imperfect volatility proxies</a>. Journal of Econometrics, 160(1), 246–256.</p>
+<p>Pesaran, H. H., &amp; Shin, Y. (1998). <a href="https://doi.org/10.1016/S0165-1765(97)00214-0">Generalized impulse response analysis in linear multivariate models</a>. Economics Letters, 58(1), 17–29.</p>
+<p>US Energy Information Administration. (2026, 7 April). <a href="https://www.eia.gov/todayinenergy/detail.php?id=67424">Crude oil and petroleum product prices increased sharply in the first quarter of 2026</a>. Today in Energy.</p>
+<h3>Data and replication</h3>
+<p><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU">EIA Brent spot</a> and <a href="https://alfred.stlouisfed.org/series?seid=DCOILBRENTEU">ALFRED editions</a> supply the oil series. Other inputs include <a href="https://www.gdeltproject.org/data.html">GDELT GKG</a>, <a href="https://fred.stlouisfed.org/series/DTWEXBGS">the dollar index</a>, <a href="https://fred.stlouisfed.org/series/SP500">S&amp;P DJI via FRED</a>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates">US Treasury</a>, <a href="https://www.forexite.com/free_forex_quotes/forex_history_arhiv.html">Forexite</a> and <a href="https://api.frankfurter.dev/v2/rates?base=USD&amp;quotes=KES&amp;providers=CBK">CBK via Frankfurter</a>.</p>
+<p>Wanjawa, B. (2021–26). Nairobi market data, Mendeley Data. The project selected and transformed NASI observations under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.17632/hvmhnp7f9r.1">2026 release</a>. The repository lists all six versions in data/kenya_sources.csv.</p>
+<p>Public tables support arithmetic checks. Refitting requires private snapshots and, for full index replication, a separately authorised S&amp;P 500 edition. Independent review remains pending.</p>
+</section></html>

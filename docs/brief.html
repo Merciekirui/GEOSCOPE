@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><title>GEOSCOPE | Executive brief</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{background:#d9e3e6;color:#142f3d;margin:0;font:16px/1.45 'Lato',Arial,sans-serif}
+section{width:210mm;height:296.8mm;margin:16px auto;background:#fff;position:relative;break-after:page;padding:13mm 17mm 18mm}
+section:last-child{break-after:auto}header,footer{font:700 12px/1.5 'Lato',Arial;letter-spacing:1.45px;text-transform:uppercase;display:flex;justify-content:space-between;color:#076c62;border-bottom:1px solid #99b5b2;padding-bottom:12px;margin-bottom:28px}footer{position:absolute;bottom:12mm;left:17mm;right:17mm;border-top:1px solid #bbcfcf;border-bottom:0;padding:11px 0 0;margin:0;color:#546e78;letter-spacing:1px}
+h1,h2{font:normal 35px/1.15 Lora,Georgia,serif;letter-spacing:-.65px;margin:0 0 20px;color:#092d41}
+h1{font-size:40px}h3{font:bold 20px/1.23 Lato,Arial;color:#115350;margin:23px 0 8px}
+p{margin:0 0 13px}aside{border-left:4px solid #107969;padding:13px 18px;background:#eaf5f1;margin:16px 0}
+.by,figcaption,.source{font-size:14px;line-height:1.38;color:#47616d}.by{font-weight:bold;font-size:16px;margin:16px 0 24px}.lead{font:normal 20px/1.36 Lora,Georgia,serif;color:#175759;margin:12px 0 17px}
+figure{margin:17px 0}img{width:100%;display:block;max-height:292px;object-fit:contain}figcaption{margin:7px 0}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;width:100%;margin:14px 0 10px}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #d3e2e1}th:first-child,td:first-child{text-align:left}th{color:white;background:#10394a}tr:nth-child(odd){background:#f0f5f6}
+.eq{font:normal 19px/1.38 Georgia,serif;color:#063f47;background:#f0f5f6;padding:10px 15px;text-align:center}
+a{color:#05665f;text-decoration:underline}.refs p{font-size:15px;line-height:1.36;margin-bottom:12px;padding-left:23px;text-indent:-23px}
+strong{color:#0b404b}.caps{color:#98421a;font-weight:bold;text-transform:uppercase;letter-spacing:1.45px;font-size:13px}
+section:nth-of-type(6) table td{padding:5px 9px}section:nth-of-type(6) figure,section:nth-of-type(8) figure{margin:11px 0}section:nth-of-type(8) img{max-height:221px}section:nth-of-type(7),section:nth-of-type(8),section:nth-of-type(9){line-height:1.39}section:nth-of-type(7) h3{margin-top:18px}
+section{line-height:1.36}h1{font-size:36px;margin:0}h3{margin:16px 0 6px}.lead{font-size:18px}.by{margin:11px 0 14px}figure{margin:10px 0}aside{padding:10px 16px;margin:12px 0}
+@media print{body{background:white}section{margin:0}*{print-color-adjust:exact}}
+</style>
+<section><header>GEOSCOPE &nbsp; / &nbsp; Executive brief <span>26 December 2026</span></header>
+<h1>Oil risk rose sharply. Did earlier news help predict it?</h1>
+<div class="by">Mercy Chepkorir &nbsp; · &nbsp; Computational finance &nbsp; · &nbsp; Kenya</div>
+<p class="lead">Brent’s average absolute daily move rose from 1.73% before March to 5.43% in March. Earlier document tone did little to improve forecasts of the next day’s move.</p>
+<figure><img style="max-height:216px" src="../figures/01_Brent.png" alt="March has the largest mean and median daily movement of 2026."><figcaption>Daily Brent spot movements by month, January to 22 December. The sample contains 243 valid returns. Source: EIA via FRED, GEOSCOPE calculations.</figcaption></figure>
+<h3>What changed across markets?</h3>
+<p>At a four-week horizon, Brent’s net connectedness rose from 8.39 points on 27 February to 17.86 on 27 March, then fell to 5.47 on 26 June. The March links were strongest for gold and Nairobi equities. With a one-week horizon, March’s net score was just 0.07. These estimates cannot separate a supply shock from common news.</p>
+<h3>Which forecasts improved?</h3>
+<p>Document tone increased Brent forecast error by 0.258% relative to a price-and-volume model. Headline FinBERT reduced it by 0.058%. Both intervals included zero. Requiring a geopolitical cue left a headline gain of just 0.011%. Adding Brent to a shilling forecast reduced error by 1.81%, with weak statistical evidence. For Nairobi equities, error increased by 11.95% through June.</p>
+<aside><strong>Why this matters.</strong> The USD/KES hybrid beat ridge by 18.29%, yet its error was 12.73% higher than the rolling median. A simple reference forecast materially changes the assessment.</aside>
+<p class="source"><strong>Scope.</strong> This retrospective study used one daily archive batch. Independent human labels and a time-stamped prospective test are outstanding. See the working paper, Tables 1–5, for the sample, methods and evidence.</p>
+</section></html>
