@@ -1,0 +1,39 @@
+# How to read the Brent experiment
+
+## Target and observation grid
+
+The project asks whether geopolitical news improves forecasts of crude oil volatility and how oil volatility spread across global markets in 2026. This stage establishes the price-only comparison on Brent spot in USD per barrel. Use the first eight columns of scores.csv for the main results. All rows are historical research. Nothing here is a trading simulation.
+
+For a weekday anchor t, the outcome is the absolute value of 100 times the simple price return from t to the next grid weekday. The unit is percentage points (pp). The square of that return in pp² is a noisy variance proxy. We have no intraday realised variance. There is no return across a missing weekday price, no forward fill and no return created from weekend rows. Friday to Monday is one grid interval. The grid is a source calendar approximation. It cannot establish market holidays or exact release times. The earlier Phase 5 label flags remove missing endpoints and cross-year pairs.
+
+The series begins on 2 January 2015. Estimation expands on the first weekday of each forecast month, from January 2024 to December 2026. HAR and the four ARCH-family models refit. Other rules update directly. New visible history, including any past revisions, updates the volatility filter at each anchor. Outcomes enter scoring after forecasting. Earlier 2026 prices can enter later fits as they become visible. The 2026 evaluation is retrospective, since the project has already examined this period. The event windows use the return end date. The last February weekday is 27 February. Disruption covers 28 February through 31 March, and the later period begins on 1 April.
+
+## Two information sets
+
+- **prior** takes the final snapshot with observation dates strictly earlier than t. This optimistic proxy assumes earlier prices were already usable.
+- **archive** uses the last ALFRED edition dated strictly earlier than t. The edition table gives its final valid quote. Truncate the reference series there and apply exactly the replacement rows for that edition in changes.csv. A missing replacement means a deletion. Two December editions contain extra Christmas quotes. No date is silently overwritten in the final reference. Edition dates do not establish earliest market availability, times of day or processing latency.
+- **age** counts calendar days from the last usable return end through the anchor. **horizon** counts grid weekdays from that return end to the forecast endpoint. Even the optimistic proxy usually needs two volatility steps since the anchor price is excluded. The target always spans one interval. The algorithms estimate parameters on the sequence of valid movements and project over nominal weekdays. This approximates time around closures and delays. Static rolling summaries are held flat through the horizon.
+- **full22** restricts both clocks to the same anchors with 22 consecutive lagged returns under the prior rule. This restores the Phase 5 completeness screen for comparison. The main benchmark takes the 22 last valid movements, which can span gaps. Dates in full22 do not certify unbroken archived histories.
+
+## Models
+
+1. Median22 is the reference. It predicts the median of the latest 22 absolute movements. Naive repeats the latest absolute move. Mean22 averages 22 absolute moves.
+2. HV22 uses the mean of the last 22 squared percentage returns under a zero-mean convention. EWMA starts from the first 22 squared returns averaged together and retains 94% of the previous variance at each update.
+3. ARCH(1), GARCH(1,1), GJR-GARCH(1,1,1) and EGARCH(1,1,1) use zero conditional mean and Gaussian innovations. GJR adds a negative-shock coefficient. EGARCH models log variance with centred absolute and signed standardised shocks. See fits.csv for estimation status and coefficients. An optimiser success code does not establish model adequacy or stationarity.
+4. The conditional variance filters use the arch package. From the first unseen step, ordinary variance recursions use persistence alpha + beta + gamma/2 with absent terms set to zero. EGARCH projects the mean log variance and integrates each independent innovation using its Gaussian exponential moment, with weights beta raised to powers from zero through horizon minus two. This corrects for exponentiating the conditional log mean. A numerical integration check covers the two-step case.
+5. HAR is a direct ordinary least squares regression of the absolute movement k valid moves ahead on an intercept, the latest absolute move and trailing five- and 22-move means. Only fully observed training pairs enter. The horizon k at prediction is the nominal weekday distance above. Truncate negative point forecasts at zero. This is a HAR-style absolute-return model.
+
+For point error, convert variance v to sqrt(2/pi) times sqrt(v). This is a Gaussian plug-in approximation over multiple steps. For QLIKE, map Naive, Mean22 and HAR to equivalent variances by reversing that conversion. Divide the median by the standard normal 75th percentile before squaring. These conversions impose distributional assumptions. Every variance has a floor of 0.0001 pp² for QLIKE only. A zero or tiny repeated move can produce very large Naive losses. Compare QLIKE primarily among direct variance models.
+
+## Inference and checks
+
+MAE averages the absolute point error. RMSE is the square root of mean squared error. QLIKE averages log(v) + realised squared return / v, omitting terms independent of the forecast. Lower scores are better. The same dates apply to every model within a panel. Never average yearly RMSEs to form a pooled RMSE.
+
+- dm.csv compares each model with Median22. A negative delta favours the model. The two-sided Diebold–Mariano statistic divides mean loss difference by its standard error from a Bartlett long-run variance with 10 lags of paired scored observations. Five and 20 lags are sensitivities. Squared error compares the RMSE ranking. The normal approximation and Holm correction over nine comparisons apply within each period, clock, loss and bandwidth, with at least 60 targets. No correction spans all panels. Small samples, nested predictors and structural changes can distort inference.
+- bootstrap.csv uses the opposite sign, positive MAE gain favours the alternative. Circular blocks of five or ten paired scored dates generate 5,000 replications with seed 2026. Intervals are percentile 95% intervals. The upper-tail p-value compares centred resamples with the observed gain, with a plus-one correction. Holm applies across nine challengers per panel.
+- stress.csv removes March or the largest absolute Friday-to-Friday move among 2026 weeks with five valid adjacent daily returns. These outcome-based diagnostic masks affect scoring alone. delay.csv subtracts prior from archive on identical dates. Positive means worse under the archived timing rule. Age, changing horizons and data revisions can all contribute.
+- forecasts.csv has one row per anchor and clock. The suffix _v means forecast variance. fit_end and last date the latest returns at fitting and at prediction. The fit_n field counts visible returns. HAR uses fewer training pairs, recorded in fits.csv. HAR parameters follow intercept, latest, five, 22. monthly_mae.csv lists model MAEs, mean actual magnitude and median input age by month.
+
+## Sources
+
+[Brent spot, EIA via FRED](https://fred.stlouisfed.org/series/DCOILBRENTEU) · [ALFRED editions](https://alfred.stlouisfed.org/series/downloaddata?seid=DCOILBRENTEU) · [Event chronology](https://www.eia.gov/todayinenergy/detail.php?id=67424) · [ARCH forecasting](https://arch.readthedocs.io/en/latest/univariate/forecasting.html) · [Diebold and Mariano, 1995](https://doi.org/10.1080/07350015.1995.10524599) · [Patton, 2011](https://www.sciencedirect.com/science/article/pii/S030440761000076X)
