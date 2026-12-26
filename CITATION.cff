@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this release when using the GEOSCOPE software. The README gives the working paper citation."
+type: software
+title: "GEOSCOPE: Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock"
+authors:
+  - family-names: Chepkorir
+    given-names: Mercy
+version: 1.0.1
+date-released: '2026-12-27'
+repository-code: "https://github.com/Merciekirui/GEOSCOPE"
+url: "https://github.com/Merciekirui/GEOSCOPE/releases/tag/v1.0.1"
+keywords:
+  - crude oil
+  - volatility forecasting
+  - geopolitical news
+  - Kenya
