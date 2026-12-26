@@ -1,0 +1,16 @@
+input/
+tmp/
+results/
+reproduction/
+adjudication/
+acquire/gkg/
+acquire/full/
+acquire/raw/
+inputs.sha256
+*.zip
+*.csv
+!config/calendar.csv
+*.pdf
+__pycache__/
+.venv/
+.env
