@@ -29,7 +29,7 @@ select{appearance:none;padding-right:36px;background-image:linear-gradient(45deg
 <div class="split"><div id="viz"></div><div class="side" id="insight"></div></div>
 <p class="note" id="note"></p><details id="tab"><summary>View exact figures</summary><div class="scroll" id="table"></div></details></article>
 <div id="talk" hidden></div></main>
-<footer><span>Mercy Chepkorir &nbsp; / &nbsp; 26 December 2026 &nbsp; / &nbsp; Retrospective study</span><div><button id="back">Previous</button> <button id="next">Next view</button></div></footer>
+<footer><span>Mercy Chepkorir &nbsp; / &nbsp; v1.0.1 &nbsp; / &nbsp; Retrospective study</span><div><button id="back">Previous</button> <button id="next">Next view</button></div></footer>
 <script>
 const data=/*TABLES*/;
 const $=id=>document.getElementById(id), set=(id,v)=>$(id).innerHTML=v;
@@ -70,7 +70,7 @@ function draw(){
  let y=+choice('Year',[2026,2025,2024]),screen=choice('News screen',['Oil and supply','Geopolitical cues']),z=data.delays.filter(r=>r.year===y),a=data.language.find(r=>r.year===y);
  if(screen==='Geopolitical cues'){
  let t=data.geopolitical.filter(r=>r.year===y);
- view('What if the headline must mention geopolitics?', 'Restrict the original oil screen to records with a geopolitical cue. Recalculate volume and quiet status before testing each text signal separately.', 'Change in MAE from adding sentiment',bars(t.map(r=>[r.added==='document'?'Document':'FinBERT',r.gain_pct]),3,'%'),
+ view('What if the headline must mention geopolitics?', 'Restrict the original oil screen to records with a geopolitical cue. Recalculate volume and quiet status before testing each text signal separately.', 'Relative MAE reduction from sentiment (%)',bars(t.map(r=>[r.added==='document'?'Document':'FinBERT',r.gain_pct]),3,'%'),
  '<b>'+t[0].covered+' of '+t[0].n+'</b><p>Forecast dates with at least one retained item. Other readable issues stay in the sample with the quiet flag.</p>Both gain intervals include zero.',
  'Exploratory ridge comparison at the original lag. Intervals in the table use native percentage points and five-row blocks.',
  'Explain why this narrower screen fits the question better, but still cannot verify real-time publication or guarantee relevant matches.',t);return;
@@ -96,15 +96,24 @@ function draw(){
  }
  if(page===4){
  let h=+choice('Extra weekdays',[0,2,5]),z=data.lags.filter(r=>r.extra_weekdays===h).sort((a,b)=>b.gain_pct-a.gain_pct);
- view('Did adding Brent improve other forecasts?', 'The additional predictor is Brent’s latest available absolute move. The delay control shifts each destination’s own price history. Positive values mean lower forecast error.', 'Change in 2026 MAE (%)',bars(z.map(r=>[names[r.market],r.gain_pct]),3,'%'),
- '<b>'+signed(z.find(r=>r.market==='USDKES').gain_pct)+'%</b><p>USD/KES, 231 matched dates to 18 December. With the original timing, its adjusted p-value was 0.777.</p>The Nairobi index stops on 30 June. Only 13 observations fell in its low-tone group.',
- 'Controls include own movements, dollar history, news count, quiet status and tone. No destination showed a statistically reliable gain after adjustment. Raw errors differ in units across markets.',
+ const kes=z.find(r=>r.market==='USDKES');
+ const inference=h===0
+   ? 'No statistically significant improvement (adjusted p = '+f(data.primary.find(r=>r.market==='USDKES' && r.hypothesis==='H2' && r.block===5).protocol,3)+', five-row blocks).'
+   : 'Descriptive estimate only. No adjusted p-value is reported for this delay.';
+ view('Did adding Brent improve other forecasts?', 'The additional predictor is Brent’s latest available absolute move. The delay control shifts each destination’s own price history. Positive values mean lower forecast error.', 'Relative MAE reduction in 2026 (%)',bars(z.map(r=>[names[r.market],r.gain_pct]),3,'%'),
+ '<b>'+signed(kes.gain_pct)+'%</b><p>USD/KES relative MAE reduction at '+h+' extra weekdays, based on '+kes.n+' matched dates.</p>'+inference,
+ 'Controls include own movements, dollar history, news count, quiet status and tone. The original timing gave no significant gains after adjustment. Nairobi data end on 30 June. The delay comparisons are descriptive.',
  'Contrast Nairobi’s strong March variance link with its poorer daily forecast after adding oil. The two calculations address different questions.',z);
  }
  if(page===5){
  let y=choice('Year',[2026,2025,2024]),k=choice('Compare with',['Median','Ridge','Own history']),key={'Median':'median','Ridge':'ridge','Own history':'own'}[k],z=data.kenya.filter(r=>r.quarter.startsWith(y)),a=sum(z,r=>r.n*r[key]),b=sum(z,r=>r.n*r.full);
+ // Use matched counts for annual MAE and count quarterly wins separately.
+ const wins=z.filter(r=>r.full<r[key]).length;
+ const ties=z.filter(r=>r.full===r[key]).length;
+ const label={median:'the rolling median',ridge:'ridge regression',own:'the local-history hybrid'}[key];
+ const result='In '+y+', the full hybrid had lower MAE than '+label+' in '+wins+' of '+z.length+' quarters.'+(ties?' Tied quarters: '+ties+'.':'');
  view('The Kenyan benchmark matters','The USD/KES hybrid combines ridge regression with a forest that models its residuals. Each bar compares this hybrid with the selected alternative.', 'Hybrid reduction in quarterly MAE (%)',bars(z.map(r=>[r.quarter,gain(r[key],r.full)]),2,'%'),
- '<b>'+signed(gain(a,b))+'%</b><p>Annual reduction relative to '+k.toLowerCase()+', weighted by '+sum(z,r=>r.n)+' matched observations.</p>In 2026 the full hybrid beat the same-input ridge, while the median beat the hybrid every quarter.',
+ '<b>'+signed(gain(a,b))+'%</b><p>Annual MAE reduction relative to '+label+' across '+sum(z,r=>r.n)+' matched forecasts. Negative values indicate higher error.</p>'+result,
  'Median uses 22 earlier valid USD/KES moves. Own history uses a hybrid with local history only. The median and feature-removal comparisons are exploratory.',
  'Close by describing what would change the conclusion. Collect time-stamped forecasts for a new period and have two independent readers assess relevance and supply direction.',z);
  }
