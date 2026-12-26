@@ -2,7 +2,7 @@
 
 ## Public checks
 
-Run from the extracted repository root using Python 3.12. The public command, test suite and dashboard builder need no network or third-party packages.
+Clone or download the project. Run these commands from its root using Python 3.12. The public command, test suite and dashboard builder need no network or third-party packages.
 
 ```bash
 python review.py --year 2026 --metric MAE
@@ -14,19 +14,34 @@ Expect a pre-March mean of 1.73361%, a March mean of 5.43017% and a four-week Ma
 
 For the three notebooks, create a separate environment, install the optional requirements below and open the notebooks from the root. Run all cells in order. The stored outputs include plots. No working-directory changes are required when launched from the repository or notebooks folder.
 
-```bash
+### Windows PowerShell
+
+```powershell
 python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-notebooks.txt
 python -m jupyter lab
 ```
 
-Activate the environment after creating it, before running pip. On Windows PowerShell use `.venv\Scripts\Activate.ps1`. On macOS or Linux use `source .venv/bin/activate`.
+### macOS and Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-notebooks.txt
+python -m jupyter lab
+```
+
+### PDF and browser checks
+
+Run these commands with the environment active. Installing dependencies requires network access. The browser checks exercise all nine Kenyan comparisons and three publication delays at desktop and mobile widths.
 
 Editable paper and brief sources live in docs. Render with Playwright and a local Chromium installation, with Lato and Lora available. Use the CHROME environment variable to specify the executable if needed. The printed files were checked with these fonts. Other fonts can change pagination. Positive values printed by the renderer indicate space above each footer.
 
 ```bash
 python -m pip install playwright
 python -m playwright install chromium
+python tests/browser_dashboard.py
 python tools/render.py docs/paper.html docs/brief.html
 ```
 
@@ -51,4 +66,4 @@ The exporter rebuilds 17 tables. Two additional tables come from Phase 8. Use th
 
 ## Verification boundaries
 
-The audit reconciled 362 model score rows and 2,700 related forecast comparisons. It refitted monthly XGBoost and the primary ridge forecasts. Many other models were checked by rescoring frozen predictions. Network verification checks normalisation and the accounting direction. This public distribution does not reconstruct restricted daily histories, authenticate historical availability or reproduce human labels. The GitHub Actions workflow runs the public commands on a future push. No remote run is claimed.
+The audit reconciled 362 model score rows and 2,700 related forecast comparisons. It refitted monthly XGBoost and the primary ridge forecasts. Many other models were checked by rescoring frozen predictions. Network verification checks normalisation and the accounting direction. This public distribution does not reconstruct restricted daily histories, authenticate historical availability or reproduce human labels. The [Public replication workflow](https://github.com/Merciekirui/GEOSCOPE/actions/workflows/checks.yml) runs the standard-library tests, dashboard consistency check and MAE review on pushes and pull requests. The [v1.0.0 run](https://github.com/Merciekirui/GEOSCOPE/actions/runs/51978365764) passed. Browser checks and model refits are separate.

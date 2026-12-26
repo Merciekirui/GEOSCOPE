@@ -99,7 +99,7 @@ section:nth-of-type(11){line-height:1.36}section:nth-of-type(11) h3{margin-top:1
 <section><header>06 &nbsp; News results <span>H1 · Brent</span></header>
 <h2>Document tone raised forecast error slightly</h2>
 <p>Among 243 matched 2026 forecasts, the price-history ridge model produced MAE of 2.1296 points. Including volume and the quiet flag raised MAE to 2.1326. Adding document tone to that baseline raised it again to 2.1381. Replacing document tone with headline sentiment gave 2.1314. The headline model beat the volume baseline by a small margin but still trailed price history alone.</p>
-<table><tr><th>Additional feature</th><th>MAE gain</th><th>Saving in points</th><th>95% interval</th><th>p</th></tr>
+<table><tr><th>Additional feature</th><th>Relative MAE gain</th><th>Saving in points</th><th>95% interval</th><th>p</th></tr>
 <tr><td>Count and quiet flag</td><td>−0.139%</td><td>−0.00297</td><td>−0.01815 to 0.01190</td><td>0.658</td></tr>
 <tr><td>Document tone</td><td>−0.258%</td><td>−0.00550</td><td>−0.01451 to 0.00291</td><td>0.887</td></tr>
 <tr><td>Headline FinBERT</td><td>+0.058%</td><td>+0.00125</td><td>−0.00212 to 0.00469</td><td>0.244</td></tr></table>
@@ -132,7 +132,7 @@ section:nth-of-type(11){line-height:1.36}section:nth-of-type(11) h3{margin-top:1
 <tr><td>Gold</td><td>0.85879</td><td>0.85881</td><td>−0.003%</td><td>1.000</td></tr></table>
 <p class="source">Table 4. One-sided tests for improvement, five-row blocks, Holm correction across five destinations. Use percentage gains across rows because the yield uses basis points and market calendars differ.</p>
 <h3>Kenyan results</h3>
-<p>The shilling estimate represents a saving of 0.000745 percentage points, with a 95% interval from −0.000651 to +0.002247. Delaying its own price inputs by two and five weekdays gave gains of 1.65% and 1.78%. For Nairobi equities these delays increased the error penalty to 14.59% and 14.72%.</p>
+<p>The shilling result was inconclusive (adjusted p = 0.777). The estimated saving of 0.000745 percentage points had a 95% interval from −0.000651 to +0.002247. Delays of two and five weekdays gave descriptive gains of 1.65% and 1.78%. For Nairobi equities these delays increased the error penalty to 14.59% and 14.72%.</p>
 <p>The Nairobi result is consistent with strong contemporaneous dependence and weak daily forecast value. The weekly model allocates variance within a joint system. The daily regression asks if a past oil move adds usable information beyond what the baseline already contains.</p>
 <h3>Low-tone observations</h3>
 <p>H3 requires 20 covered observations per group. Among USD/KES forecasts, 25 dates met the low-tone threshold and 186 fell in the other covered group. The difference in savings was +0.000028 points. Its interval ranged from −0.00265 to +0.00289. None of the four eligible markets showed a reliable increase in savings during low-tone periods.</p>
@@ -148,7 +148,7 @@ section:nth-of-type(11){line-height:1.36}section:nth-of-type(11) h3{margin-top:1
 <tr><td>Hybrid excluding Brent</td><td>0.03306</td><td>+0.09%</td></tr>
 <tr><td>22-move rolling median</td><td>0.02930</td><td>−12.73%</td></tr></table>
 <p class="source">Table 5. The full hybrid had MAE of 0.03303 points on 231 dates. The final four comparisons followed inspection of the initial result. Their interpretation is exploratory.</p>
-<p>The rolling median beat the hybrid in every quarter. Switching from an unusually weak comparator to a simple one reverses the conclusion about practical forecasting performance. The removal of tone slightly improved the hybrid. A model comparison alone would have missed this distinction.</p>
+<p>The rolling median beat the hybrid in all four quarters of 2026. The hybrid beat the median in 2024 Q3 and 2025 Q1. The 2026 advantage over ridge therefore depends on the benchmark. Removing tone slightly improved the hybrid.</p>
 <h3>Changing the sentiment definition</h3>
 <p>A separate pooled system uses Brent, US equities, NASI, USD/KES and the US yield. It classifies origin weeks by the 2022–23 median covered tone. It retains consecutive week pairs and holds the group fixed over the forecast horizon. This system excludes gold and differs from the rolling five-market panel, which excludes NASI.</p>
 <p>At four weeks, Brent’s estimated net score was −11.16 points in lower-tone weeks and +1.13 in higher-tone weeks. Capping the largest movements at the 95th percentile changed the lower-tone score to −0.56. Grouping weeks by headline FinBERT instead produced +4.54 and +7.69 points. These estimates do not support a stable reversal of direction across sentiment regimes.</p>
@@ -157,7 +157,7 @@ section:nth-of-type(11){line-height:1.36}section:nth-of-type(11) h3{margin-top:1
 <h2>What the study can establish</h2>
 <p class="lead">The 2026 evidence supports a change in estimated market dependence. It does not establish that geopolitical tone provided a reliable forecasting advantage.</p>
 <p>The distinction matters for risk monitoring. A wider range of market outcomes may warrant attention even when a given text signal cannot reduce forecast loss. The sharp March rise, the lack of improvement from document tone and the weak shilling effect can coexist.</p>
-<p><strong>Geopolitical subset.</strong> Requiring an explicit geopolitical cue left 165 of 243 dates with matches. Rebuilding the volume baseline on this subset, document tone increased MAE by 0.069% and headline FinBERT reduced it by 0.011%. Both five-row intervals included zero. This post-hoc screen sharpens the definition but leaves the finding unchanged.</p>
+<p><strong>Geopolitical subset.</strong> Requiring an explicit geopolitical cue left 165 of 243 dates with matches. Relative to the revised volume baseline, document tone increased MAE by 0.069% and headline FinBERT reduced it by 0.011%. Both five-row intervals included zero. This post-hoc screen sharpens the definition but leaves the finding unchanged.</p>
 <h3>Can a sentiment classifier detect supply news?</h3>
 <p>The expanded archive contains 55 readable full UTC days and 15,852 screened items across selected dates. Only 29 readable days predate 2024. No complete window combines verified first publication with historical score readiness. These snapshots remain separate from the daily fixed-issue experiment.</p>
 <p>An external check used 2,811 deduplicated sentences from the CrudeOilNews gold subset after removing ambiguous-only cases and conflicting duplicates. Of 139 sentences with an asserted, affirmative negative-sentiment event, FinBERT marked 77 as negative. It marked 740 further sentences negative without that tag. Against this narrow event label, precision was 9.42% and recall 55.40%.</p>
