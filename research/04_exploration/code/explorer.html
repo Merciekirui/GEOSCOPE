@@ -1,0 +1,164 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEOSCOPE | Oil, news and financial markets</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f0;color:#112f42;font:17px/1.46 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e43;color:white}header div,main{width:min(1160px,94vw);margin:auto}header div{padding:32px 0}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(30px,4vw,51px);letter-spacing:-.03em;line-height:1.1}h2{font-size:26px;line-height:1.15}h3{font-size:19px}
+header p{color:#d3ebe7;margin-bottom:0}small,.small{color:#466175;font-size:15px}.cap{font-size:13px;font-weight:800;letter-spacing:2px;color:#087568;text-transform:uppercase}header .cap{color:#a4dfcc}
+section{padding:26px;background:white;margin:19px 0;border:1px solid #d4deda;border-radius:12px}
+.flex,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.row>*{flex:1;min-width:180px}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}a{color:#06695f;font-weight:700}label{font-size:15px;font-weight:bold}
+select,button{background:#f3f8f7;padding:9px 14px;margin:4px 0 4px 8px;font:inherit;border:1px solid #819d9d;color:#112f42;border-radius:6px;cursor:pointer}
+button:focus,select:focus,a:focus{outline:3px solid #c47621}select{max-width:100%}
+.cards{margin:15px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cards div{padding:14px 18px;background:#e4f2ee;color:#0d5e56;border-radius:6px}.cards b{display:block;font-size:30px;line-height:1.2}.cards div:first-child{background:#153e55;color:white}
+svg{display:block;width:100%;height:auto}svg text{fill:#426074;font:15px Lato,Arial,sans-serif}
+.legend{display:inline-block;padding-right:20px;font-size:15px;font-weight:bold}i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:7px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:16px;margin:10px 0 14px;white-space:nowrap}
+td,th{padding:7px 11px;border-bottom:1px solid #dfe9e6}th{font-weight:700;background:#edf4f3}td:first-child,th:first-child{text-align:left}
+td small{display:block;font-size:12px;color:inherit}tr:hover{outline:1px solid #799693}.hint{border-left:4px solid #d08b47;padding:10px 15px;background:#fff4e6;margin:13px 0}.plot{position:relative}.plot+output{display:block;background:#eff6f5;padding:8px 12px;min-height:36px;font-size:15px}
+#paper{display:none}.key{color:#087568;font-weight:bold}
+@media(max-width:700px){body{font-size:16px}section{padding:15px}.cards div{padding:7px;font-size:13px;overflow-wrap:anywhere}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards b{font-size:21px}.cards{gap:5px}header div{padding:22px 0}h2{font-size:22px}.plot{overflow-x:auto}svg{min-width:610px}td,th{padding:5px 9px}.row>*{min-width:99%}nav{gap:11px}}
+@page{size:A4;margin:0}
+@media print{body{background:white;font-size:16px;line-height:1.38;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header,main{display:none}#paper{display:block}.sheet{height:297mm;width:210mm;margin:0;padding:12mm 14mm 12mm;break-after:page;position:relative}
+.sheet:last-child{break-after:auto}h1{font-size:34px;margin-top:17px}h2{font-size:21px;margin:15px 0 5px}h3{font-size:17px;margin:7px 0}p{margin-bottom:9px}
+.top,footer{display:flex;justify-content:space-between;border-bottom:1px solid #afc8c2;padding-bottom:10px;align-items:center;font-size:13px;color:#466175}
+footer{position:absolute;bottom:10mm;left:14mm;right:14mm;border-top:1px solid #afc8c2;border-bottom:none;padding:8px 0 0}
+.cards div{font-size:14px;padding:11px 14px}.cards b{font-size:28px}.small,small{font-size:14px}.legend{font-size:14px}.sheet table{font-size:15px}
+.sheet td,.sheet th{padding:5px 8px}.sheet svg text{font-size:17px}.hint{margin:10px 0}.compact td,.compact th{padding:4px 6px;font-size:14px}
+ .sheet:nth-child(n+4){font-size:15.4px;line-height:1.32}.sheet:nth-child(n+4) td,.sheet:nth-child(n+4) th{padding:3px 7px}.sheet:nth-child(n+4) p{margin-bottom:6px}.sheet:nth-child(n+4) h2{margin:12px 0 6px}a{text-decoration:none;border-bottom:1px solid #8fbab2} }
+</style>
+<header><div><p class="cap">GEOSCOPE &nbsp; / &nbsp; 04 &nbsp; • &nbsp; Exploratory analysis</p><h1>Oil, news and financial markets</h1>
+<p>Mercy Chepkorir &nbsp; · &nbsp; 2026 case study &nbsp; · &nbsp; Private research snapshot, 25 December 2026</p></div></header>
+<main><nav><a href="#oil">Oil prices</a><a href="#map">Correlations</a><a href="#track">Rolling windows</a><a href="#kenya">Kenya</a><a href="#text">News</a><a href="#tests">Diagnostics</a></nav>
+<section id="oil"><div class="flex"><h2>How did oil prices change?</h2><label>Period<select id="period"><option value="All">All available dates</option><option value="Before">1 Jan to 27 Feb</option><option value="Shock">28 Feb to 31 Mar</option><option value="Later">From 1 April</option></select></label></div>
+<p>Between 27 February and 31 March, Brent rose 77.6% and WTI rose 53.6%. The period selector updates the oil chart, summary and correlation matrix.</p>
+<div id="kpi" class="cards"></div>
+<label>Measure<select id="measure"><option value="level">USD per barrel</option><option value="change">Daily return (%)</option><option value="abs_move">Absolute daily return (%)</option></select></label>
+<div id="oilchart" class="plot"></div><output id="oilread"></output><div class="scroll" id="summary"></div>
+<small>Shading marks the disruption window. Lines break at missing reference rows. Each move requires two adjacent quotes. Hover or tap a chart to inspect observations.</small></section>
+<section id="map"><div class="flex"><h2 id="matrixTitle"></h2><label>Correlation<select id="mode"><option value="pearson">Signed moves</option><option value="absolute">Absolute moves</option><option value="spearman">Signed ranks</option></select></label></div>
+<p class="small">Teal indicates positive correlation and rust indicates negative. Each cell gives the coefficient and number of matching intervals. Both dates must agree. Local closing times differ.</p><div id="heat" class="scroll"></div><p class="small">US 10Y is the yield change in basis points. Gold is an exploratory USD quote. Currency codes show local currency units per US dollar. The S&amp;P 500 appears only in aggregate results.</p></section>
+<section id="track"><div class="flex"><h2>Brent over 20 matched intervals</h2><label>Compare with<select id="other"></select></label></div>
+<p>Each point uses the latest 20 usable pairs across the year. Consecutive estimates overlap, and their calendar spans can differ.</p><div id="rolling" class="plot"></div><output id="rollread"></output></section>
+<section id="kenya"><h2>Kenya over the disruption window</h2><div id="ken" class="plot"></div>
+<div class="hint">A positive USD/KES change means a weaker shilling. A falling index over a month can still have positive daily correlation with oil during that month.</div><div class="scroll" id="kTable"></div></section>
+<section id="text"><div class="flex"><h2>News intensity and tone</h2><label>Order by<select id="sort"><option value="date">Date</option><option value="per10k">Most hits per 10,000</option><option value="mean">Lowest FinBERT score</option></select></label></div>
+<p>Only complete 96-file UTC days appear here. Missing dates have unknown coverage. The 2025 day checks the archive and is excluded from 2026 comparisons.</p><div id="newsgrid" class="scroll"></div><small>Intensity counts screened titles per 10,000 readable titles. FinBERT uses positive minus negative probability. GDELT scores whole documents on a separate scale. GPR measures geopolitical risk. None of these measures proves supply disruption.</small></section>
+<section id="tests"><h2>Distribution and time dependence</h2><div id="testgrid" class="scroll"></div><p id="testnote" class="small"></p>
+<p class="hint">These are retrospective associations. Forecasting requires historical release and scoring times and an independently validated news sample. No forecast passed those checks.</p>
+<button onclick="window.print()">Print the research report</button></section></main><div id="paper"></div>
+<script>
+const panel=@panel@,pairs=@pairs@,roll=@rolling@,news=@news@,windows=@windows@,risk=@risk@,diag=@diagnostics@,ev=@event@,spread=@spread@;
+const $=id=>document.getElementById(id), fmt=(x,n=2)=>x==null?'n/a':x.toFixed(n),dt=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}), names={USDKES:'USD/KES',US10Y:'US 10Y',SP500:'S&P 500',NASI:'NASI',USDindex:'US dollar'},label=m=>names[m]||m;
+const teal='#007368',navy='#183e64',rust='#b54822',markets=['Brent','WTI','SP500','US10Y','Gold','NASI','USDKES','ZAR','JPY','INR','EUR'];
+const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function cards(a){return a.map(([x,y])=>'<div><b>'+x+'</b>'+y+'</div>').join('')}
+const ph=w=>({All:'Full sample',Shock:'Disruption',Before:'Before',Later:'From April'})[w];
+function xy(m,w='All',k='level'){return panel.filter(x=>x.market===m&&(w==='All'||x.phase===w)).map(x=>[x.date,x[k]])}
+function line(series,H=258,fix=null,readout=null){
+ const W=900,L=66,R=872,top=17,bot=H-35,data=series.flatMap(x=>x[2]),ts=data.map(x=>Date.parse(x[0])),lo=Math.min(...ts),hi=Math.max(...ts),v=data.map(x=>x[1]).filter(x=>x!=null);
+ let low=Math.min(...v),high=Math.max(...v),pad=(high-low)*.08||1;
+ low=fix?fix[0]:low-pad;high=fix?fix[1]:high+pad;
+ const x=d=>L+(R-L)*(Date.parse(d)-lo)/(hi-lo),y=a=>bot-(bot-top)*(a-low)/(high-low);
+ let html=series.map(([l,c])=>'<span class="legend"><i style="background:'+c+'"></i>'+l+'</span>').join('')+'<svg viewBox="0 0 900 '+H+'" aria-label="'+series.map(z=>z[0]).join(' and ')+'" role="img">';
+ let left=Math.max(x('2026-02-28'),L),right=Math.min(R,x('2026-04-01'));
+ if(right>left)html+='<rect x="'+left+'" y="'+top+'" width="'+(right-left)+'" height="'+(bot-top)+'" fill="#faebd9"/>';
+ for(let i=0;i<=4;i++){let a=low+(high-low)*i/4;html+='<path d="M66 '+y(a)+'H872" stroke="#ccdcd9"/><text x="58" y="'+(y(a)+5)+'" text-anchor="end">'+fmt(a,high-low>50?0:high-low>5?1:2)+'</text>'}
+ if(low<0&&high>0)html+='<path d="M66 '+y(0)+'H872" stroke="#789395"/>';
+ for(let i=0;i<7;i++){let d=new Date(lo+(hi-lo)*i/6).toISOString().slice(0,10);html+='<text x="'+x(d)+'" y="'+(H-8)+'" text-anchor="middle">'+dt(d)+'</text>'}
+ for(const [l,c,A] of series){
+ let path='',pen=false,dots='';
+ for(const [d,a] of A){if(a==null){pen=false;continue}
+ path+=(pen?'L':'M')+x(d).toFixed(1)+' '+y(a).toFixed(2);pen=true;
+ dots+='<circle cx="'+x(d)+'" cy="'+y(a)+'" r="'+(A.length<50?3:1.5)+'" fill="'+c+'"><title>'+dt(d)+' · '+l+' '+fmt(a,3)+'</title></circle>'}
+ html+='<path fill="none" stroke="'+c+'" stroke-width="2.35" d="'+path+'"/>'+dots}
+ if(readout){const output=$(readout);output.textContent='Select a point to see exact figures.';output.previousElementSibling.onpointermove=output.previousElementSibling.onclick=e=>{
+ const rect=output.previousElementSibling.querySelector('svg').getBoundingClientRect(),p=(e.clientX-rect.left)/rect.width*W;
+ const d=data.reduce((a,b)=>Math.abs(x(a[0])-p)<Math.abs(x(b[0])-p)?a:b)[0];
+ output.textContent=dt(d)+'   |   '+series.map(([l,c,A])=>l+' '+fmt(A.find(a=>a[0]===d)?.[1],3)).join('   |   ')}}
+ return html+'</svg>'
+}
+function pair(a,b,w){return pairs.find(z=>z.phase===w&&((z.a===a&&z.b===b)||(z.a===b&&z.b===a)))}
+function heat(ms,w,k,counts=true){
+ return '<table><tr><th>Market</th>'+ms.map(m=>'<th>'+label(m)+'</th>').join('')+'</tr>'+ms.map(a=>'<tr><th>'+label(a)+'</th>'+ms.map(b=>{
+ if(a===b)return '<td style="background:#e9eeef">1.00</td>';let z=pair(a,b,w),v=z[k],op=Math.abs(v)*.92+.045;
+ return '<td title="'+z.n+' intervals, '+dt(z.first)+' to '+dt(z.last)+'" style="color:'+(op>.62?'white':'#102f42')+';background:rgba('+(v>0?'0,110,98':'174,65,29')+','+op+')">'+fmt(v)+(counts?'<small>n '+z.n+'</small>':'')+'</td>'}).join('')+'</tr>').join('')+'</table>'
+}
+const oil=(w,k)=>[['Brent',teal,xy('Brent',w,k)],['WTI',rust,xy('WTI',w,k)]];
+function refresh(){let w=$('period').value,k=$('measure').value,z=windows.filter(a=>a.phase===w&&['Brent','WTI'].includes(a.market));
+ $('kpi').innerHTML=cards([[fmt(z[0].mean_abs)+'%','Brent mean absolute move'],[fmt(z[1].mean_abs)+'%','WTI mean absolute move'],[fmt(pair('Brent','WTI',w).pearson),'Signed return correlation']]);
+ $('oilchart').innerHTML=line(oil(w,k),300,null,'oilread');
+ $('summary').innerHTML=table(['Benchmark','First quote','Last quote','Moves','Median |move|','Largest |move|','Date'],z.map(a=>[a.market,dt(a.first),dt(a.last),a.n,fmt(a.median_abs)+'%',fmt(a.max_abs)+'%',dt(a.max_date)]));
+ $('matrixTitle').textContent=ph(w)+' correlations';$('heat').innerHTML=heat(markets,w,$('mode').value)
+}
+function track(m){return [['Signed moves',navy,'signed'],['Absolute moves',rust,'absolute']].map(([l,c,t])=>[l,c,roll.filter(r=>r.market===m&&r.type===t).map(r=>[r.date,r.r])])}
+function change(){ $('rolling').innerHTML=line(track($('other').value),285,[-1,1],'rollread') }
+function newsTable(ds){return table(['UTC day','Titles','Hits','Per 10k','Positive','Neutral','Negative','FinBERT','GDELT','GPR'],ds.map(a=>[dt(a.date)+' '+a.date.slice(0,4),a.titles.toLocaleString('en-GB'),a.hits,fmt(a.per10k,1),a.positive,a.neutral,a.negative,fmt(a.mean,3),fmt(a.tone),fmt(a.gpr,1)]))}
+function sort(){let k=$('sort').value;$('newsgrid').innerHTML=newsTable([...news].sort((a,b)=>k==='date'?a.date.localeCompare(b.date):k==='mean'?a.mean-b.mean:b.per10k-a.per10k))}
+function kenya(){return ['NASI','USDKES'].map((m,i)=>[i?'USD/KES':'NASI',i?rust:teal,xy(m).filter(a=>a[0]>='2026-02-27'&&a[0]<='2026-03-31').map(([d,x])=>[d,x==null?null:100*x/(i?129.02:216.08)])])}
+const p=x=>x<.001?'&lt;0.001':fmt(x,3), tests=table(['Series','n','ADF level','ADF move','LB(5)','LB²(5)','ARCH(5)','JB','Spread'],diag.filter(x=>x.field==='change').map(a=>[label(a.market),a.n,p(diag.find(v=>v.market===a.market&&v.field==='level').adf_p),p(a.adf_p),p(a.lb5_p),p(a.sq_lb5_p),p(a.arch5_p),p(a.jb_p),p(a.levene_p)]));
+const tn='Exploratory p-values. ADF tests a unit root. Ljung-Box (LB) tests autocorrelation in moves and LB² in squared moves. ARCH tests conditional variance. Jarque-Bera (JB) tests normality. Spread compares dispersion across the three periods using median-centred Levene. Missing rows are omitted after computing changes.';
+$('other').innerHTML=['NASI','USDKES','WTI','US10Y','Gold','USDindex','ZAR','INR','JPY','EUR'].map(m=>'<option value="'+m+'">'+label(m)+'</option>').join('');
+for(const id of ['period','measure','mode'])$(id).onchange=refresh;
+$('other').onchange=change;$('sort').onchange=sort;refresh();change();sort();
+$('ken').innerHTML='<h3>Index rebased to 100 on 27 February</h3>'+line(kenya(),245);
+$('kTable').innerHTML=table(['Source','27 Feb','31 Mar','Change','Brent r','Matched n'],['NASI','NASI_CBK','NASI_AXYS','NASI_Wanjawa','USDKES','USDKES_CBK'].map((m,i)=>{let v=ev.find(x=>x.market===m&&x.end==='2026-03-31'),z=pair('Brent',m,'Shock');return [['NASI • KenyaStocks','NASI • CBK','NASI • AXYS','NASI • Wanjawa','USD/KES • Frankfurter','USD/KES • CBK'][i],fmt(v.feb27),fmt(v.end_level),fmt(v.change)+'%',fmt(z.pearson),z.n]}));
+$('testgrid').innerHTML=tests;$('testnote').textContent=tn;
+function sheet(n,head,title,inner){
+return '<article class="sheet"><div class="top"><span class="cap">GEOSCOPE &nbsp; / &nbsp; '+head+'</span>Mercy Chepkorir &nbsp; • &nbsp; 25 December 2026</div><h1>'+title+'</h1>'+inner+'<footer><span>EXPLORATORY ANALYSIS &nbsp; / &nbsp; 2026 FINANCIAL MARKETS</span><b>PRIVATE RESEARCH &nbsp; &nbsp; '+n+' &nbsp; / &nbsp; 5</b></footer></article>'}
+function link(url,l){return '<a href="'+url+'">'+l+'</a>'}
+const row=(m,w)=>windows.find(a=>a.market===m&&a.phase===w);
+const ref='https://fred.stlouisfed.org/series/',eia='https://www.eia.gov/todayinenergy/detail.php?id=67424',iea='https://www.iea.org/news/iea-member-countries-to-carry-out-largest-ever-oil-stock-release-amid-market-disruptions-from-middle-east-conflict';
+let paper=sheet(1,'Oil markets','Brent’s average daily move tripled in March',
+'<p>Brent spot rose from $71.32 on 27 February to $126.69 on 31 March. The average size of a daily move rose from 1.73% before the disruption to 5.43% during it. It remained elevated at 3.26% from April through 22 December.</p>'+
+'<div class="cards">'+cards([['+77.6%','Brent over the event window'],['+53.6%','WTI over the same dates'],['$23.83','Brent premium on 31 March']])+'</div>'+
+'<h2>Spot prices in US dollars per barrel</h2>'+line(oil('All','level'),277)+
+'<p class="small">Shading marks 28 February to 31 March. The two series peaked on 7 April at $138.21 for Brent and $114.58 for WTI. Gaps in the weekday series are left blank.</p>'+
+'<h2>How large was a typical move?</h2>'+
+table(['Window','Brent mean','Median','n','WTI mean','Median','n'],['Before','Shock','Later'].map((w,i)=>{let a=row('Brent',w),b=row('WTI',w);return [['1 Jan to 27 Feb','28 Feb to 31 Mar','1 Apr to 22 Dec'][i],fmt(a.mean_abs)+'%',fmt(a.median_abs)+'%',a.n,fmt(b.mean_abs)+'%',fmt(b.median_abs)+'%',b.n]}))+
+'<p>Both medians rose sharply. The increase extends beyond a few extreme moves. Brent’s largest daily move in the sample came later, a rise of 18.02% on 2 October.</p>'+
+'<h2>Event timeline</h2><p><b>28 February</b> &nbsp; Military action preceded severe disruption to shipping through the Strait of Hormuz. The first subsequent Brent quote on 2 March was 8.30% higher.</p><p><b>11 March</b> &nbsp; IEA members agreed to make 400 million barrels available. The announcement date differs from the dates of delivery. The later window includes continuing disruption.</p>'+
+'<p class="small">Sources &nbsp; '+link(ref+'DCOILBRENTEU','EIA Brent spot')+' &nbsp; · &nbsp; '+link(ref+'DCOILWTICO','EIA WTI spot')+' &nbsp; · &nbsp; '+link(eia,'EIA chronology')+' &nbsp; · &nbsp; '+link(iea,'IEA decision')+'. The price calculations use spot quotes. The EIA chronology also discusses futures.</p>');
+paper+=sheet(2,'Cross-market evidence','Which markets moved with Brent?',
+'<p>During the disruption, higher daily Brent returns tended to coincide with lower S&amp;P 500 returns and higher US 10-year yields. The correlations between move sizes were much weaker. Direction and magnitude answer different questions.</p>'+
+'<h2>Daily correlations during the disruption</h2><div class="compact">'+heat(markets.slice(0,7),'Shock','pearson',false)+'</div>'+
+'<p class="small">Teal indicates positive correlation and rust indicates negative. These coefficients compare signed returns or yield changes on matching intervals. Sessions end at different local times.</p>'+
+'<h2>Brent correlations across the three periods</h2>'+
+table(['Other series','Before','During','From April','Size during','n during'],['WTI','SP500','US10Y','Gold','NASI','USDKES','ZAR','JPY'].map(m=>{let b=pair('Brent',m,'Shock');return [label(m),...['Before','Shock','Later'].map(w=>fmt(pair('Brent',m,w).pearson)),fmt(b.absolute),b.n]}))+
+'<p class="small">“Size during” correlates absolute moves. Currencies are units per dollar. US 10Y measures yield changes in basis points. Gold is a provisional Forexite quote. Periods follow page 1, with pair-specific end dates in the results file.</p>'+
+'<div class="hint"><b>Gold changed sign.</b> Its daily correlation with Brent went from +0.47 before the event to −0.33 from April. A single full-sample estimate of −0.15 conceals that change.</div>'+
+'<p class="small">The shorter period has only 20 to 22 matched observations per Brent pair. Common news, market hours and sampling can all affect these results. The table cannot identify a causal route or a forecasting advantage.</p>');
+paper+=sheet(3,'Kenya','Nairobi fell as oil rose',
+'<p>Over the event window the Nairobi All Share Index (NASI) fell from 216.08 to 194.82. The cost of one US dollar rose from KSh 129.02 to KSh 129.93, a small depreciation of the shilling. The endpoint changes agree across the separate feeds below.</p>'+
+'<div class="cards">'+cards([['−9.84%','NASI change'],['+0.71%','USD/KES change'],['20','Matched NASI intervals']])+'</div>'+
+'<h2>Brent and NASI over 20 matched intervals</h2>'+line(track('NASI'),235,[-1,1])+
+'<p class="small">The rolling window spans the latest 20 pairs ending on each plotted date. It can cover longer calendar periods when observations are missing. Shading marks the disruption. Lines join successive estimates across gaps.</p>'+
+'<h2>Why a falling index can have positive correlation</h2><p>Correlation compares deviations from each series’ own average. On 12 March, Brent rose 12.53% and NASI rose 1.32%. Removing that large Brent move reduces the disruption correlation from +0.33 to +0.15. The correlation of absolute moves was −0.03.</p>'+
+$('kTable').innerHTML+
+'<p class="small">Feeds can share upstream observations. The AXYS calculation contains fewer matched intervals. The reference series are KenyaStocks for NASI and CBK via Frankfurter for USD/KES. Each return uses a single feed.</p>'+
+'<p class="small">Sources &nbsp; '+link('https://kenyastocks.co.ke/index/nasi','KenyaStocks')+' &nbsp; · &nbsp; '+link('https://centralbank.go.ke/wp-content/uploads/documents/Weekly-CBK-Bulletin-March-13-2026.pdf','CBK, 13 March')+' &nbsp; · &nbsp; '+link('https://www.aib-axysafrica.com/research','AXYS')+' &nbsp; · &nbsp; '+link('https://data.mendeley.com/datasets/hvmhnp7f9r/1','Wanjawa')+' &nbsp; · &nbsp; '+link('https://frankfurter.dev/','Frankfurter')+'</p>');
+paper+=sheet(4,'News and risk','News intensity surged as tone shifted',
+'<p>Screened news intensity rose almost sixfold from 27 February to 2 March. Mean tone turned negative as the geopolitical risk index reached its 2026 sample peak.</p>'+
+'<div class="cards">'+cards([['13','Complete UTC days in 2026'],['5,349','Screened 2026 headlines'],['500.8','GPR index on 2 March']])+'</div>'+
+'<h2>Oil and geopolitical news on sampled days</h2>'+
+'<p class="small">Bars show screened headlines per 10,000 readable titles. Rows are selected dates, with gaps. Counts by class use the highest of the three FinBERT probabilities.</p>'+
+'<div class="compact">'+table(['Date','Hits','Per 10k','Intensity','Positive','Neutral','Negative','Score'],news.slice(1).map(a=>[dt(a.date),a.hits,fmt(a.per10k,1),'<div style="width:105px;background:#edf3f1"><div style="height:10px;background:#087869;width:'+a.per10k*1.45+'px"></div></div>',a.positive,a.neutral,a.negative,fmt(a.mean,3)]))+'</div>'+
+'<p>On 11 March the screen found more headlines than on 2 March, yet average tone was positive. Higher oil prices can sound favourable in financial news even as supply falls.</p>'+
+'<h2>What the timing audit established</h2><p>Of the screened headlines, 2,653 lacked a usable publisher tag and 78 were dated after the archive batch. Of 65 links checked, six matched the title exactly and provided a publication time. One page showed a later edit. Arrival and scoring times remain unverified.</p>'+
+'<div class="hint"><b>Scope.</b> All 96 GDELT files are present on each selected day. Most of 2026 remains unsampled at this frequency. The 2025 comparison day is separate. Relevance still needs independent review.</div>'+
+'<p class="small">Sources &nbsp; '+link('https://www.gdeltproject.org/data.html','GDELT GKG')+' &nbsp; · &nbsp; '+link('https://huggingface.co/ProsusAI/finbert','FinBERT')+' &nbsp; · &nbsp; '+link('https://www.matteoiacoviello.com/gpr.htm','Caldara &amp; Iacoviello (2022), GPR')+'. The score is mean positive minus negative probability. The GPR snapshot ends on 21 December.</p>');
+paper+=sheet(5,'Statistical checks','The size of the shock and its limits',
+'<p>Oil moves varied in size across periods. The tests provide weaker evidence that one large Brent move reliably followed another.</p>'+
+'<h2>Diagnostics for prices, yields and daily changes</h2><div class="compact">'+tests+'</div><p class="small">'+tn+'</p>'+
+'<h2>What the tests suggest</h2>'+
+'<p><b>Stationarity.</b> For Brent prices the KPSS test rejects stationarity (p = 0.039). For returns the ADF test rejects a unit root, while KPSS reaches its upper reporting bound of 0.10. Both favour analysing changes.</p>'+
+'<p><b>Volatility and tails.</b> Brent’s lag-one absolute return correlation was +0.08. The five-lag ARCH test gives p = 0.482, while the three-window spread test gives p &lt; 0.001. These tests address different questions. Excess kurtosis of 1.94 indicates heavier tails than a normal reference.</p>'+
+'<p><b>Possible breaks.</b> A cumulative scan of absolute moves places its strongest split after 27 February for Brent and 6 May for WTI. It maximises the absolute cumulative deviation from the sample mean with at least 20 moves on each side. These are candidate dates selected in hindsight.</p>'+
+'<h2>How to reproduce the comparisons</h2>'+
+'<p>Daily moves are 100 × (new / previous − 1), or 100 × the yield difference in percentage points. Magnitude is the absolute value. Missing reference rows block both adjacent moves. The tests then use ordered valid observations. Test results are sensitive to gaps, regime changes and multiple comparisons.</p>'+
+'<p>Eleven more CBK bulletins added 43 dates per series to the bulletin record. New contradictions required excluding 15 May and 29 July for NASI and 12 to 14 May for USD/KES. Earlier disputed observations remain excluded.</p>'+
+'<div class="hint"><b>Research decision.</b> H1 to H3 remain untested. Before forecasting, validate the news screen, reconstruct time-stamped information sets and expand the daily archive. Keep 2026 as a retrospective case study.</div>'+
+'<p class="small">Additional sources &nbsp; '+link(ref+'SP500','S&amp;P terms')+' &nbsp; · &nbsp; '+link('https://home.treasury.gov/resource-center/data-chart-center/interest-rates','US Treasury')+' &nbsp; · &nbsp; '+link('https://www.federalreserve.gov/releases/h10/','Federal Reserve H.10')+' &nbsp; · &nbsp; '+link('https://www.forexite.com/free_forex_quotes/forex_history_arhiv.html','Forexite')+'. See the archive for pair dates.</p>');
+$('paper').innerHTML=paper;
+</script></html>
