@@ -1,6 +1,7 @@
 from build import *
 from tempfile import TemporaryDirectory
 def unit():
+    """Check the calculations on small examples that need no provider data."""
     d=pd.bdate_range('2023-11-01',periods=88,name='date')
     p=pd.Series(100+np.sin(np.arange(len(d))),index=d)
     x,q=own(p)
@@ -27,6 +28,7 @@ def unit():
     assert select_known(z,at).tolist()==[True,False,False,False,False]
     print('Passed timing, embargo, future perturbation, sign, gap and variance checks.')
 def check():
+    """Check the calculated results against independent identities or reference fits."""
     with TemporaryDirectory() as tmp:
         out=Path(tmp)/'run'
         build(out)

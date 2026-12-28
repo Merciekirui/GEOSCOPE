@@ -1,5 +1,6 @@
 from core import *
 def editions(dates):
+    """Map dates to earlier archived price releases."""
     raw=get('editions',None)
     raw['date']=pd.to_datetime(raw.date)
     raw['vintage']=pd.to_datetime(raw.vintage)
@@ -27,6 +28,7 @@ def editions(dates):
     r['different']=r.initial.ne(r.final_extract)&r.final_extract.notna()
     return t,r
 def news():
+    """Assemble the available news records and summarise their coverage."""
     b=pd.concat([get(m+'_batches',None) for m in ['old','extra']],ignore_index=True)
     n=pd.concat([get(m+'_titles',None) for m in ['old','extra']],ignore_index=True)
     b['stamp']=pd.to_datetime(b.batch.astype(str),format='%Y%m%d%H%M%S',utc=True)
@@ -65,6 +67,7 @@ def select_known(rows,cutoff):
     times=rows[required].apply(lambda s:pd.to_datetime(s,utc=True,errors='coerce'))
     return times.notna().all(axis=1)&times.lt(cutoff).all(axis=1)&times.published.le(times.arrived)&times.arrived.le(times.scored)&times.arrived.ge(cutoff-pd.Timedelta('24h'))
 def audit_dates(index,baselines,targets):
+    """Check feature dates and outcome dates against the forecast calendar."""
     h=targets[targets.market.eq('Brent')].copy()
     a=baselines[baselines.market.eq('Brent')]
     p=pd.DataFrame(index=index)
@@ -73,6 +76,7 @@ def audit_dates(index,baselines,targets):
     p['history_ok']=a[['abs1','abs5','abs22']].notna().all(axis=1)
     return p
 def boundaries(meta,raw):
+    """Check that model inputs and labels respect the evaluation boundaries."""
     # Only show potential training histories. A missing release blocks the corresponding fit.
     r=raw[raw.name.eq('Brent')].sort_index()
     assert r.reference_utc.isna().all() and r.available_at_utc.isna().all()

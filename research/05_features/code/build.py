@@ -2,11 +2,13 @@
 from timing import *
 import hashlib,sys
 def build(dest):
+    """Construct the requested outputs from the prepared observations."""
     for r in (ROOT/'inputs.sha256').read_text().splitlines():
         h,p=r.split('  ',1)
         assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h,p
     dest.mkdir(parents=True,exist_ok=False)
     def put(name,df):
+        """Store a named table in the current build."""
         assert not np.isinf(df.select_dtypes(include='number')).any().any(),name
         df.to_csv(dest/(name+'.csv'),index=False,float_format='%.12g')
     raw=get('markets')

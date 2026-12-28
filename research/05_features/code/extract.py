@@ -13,7 +13,9 @@ for r in (eda/'inputs.sha256').read_text().splitlines():
 c=sqlite3.connect(path.as_uri()+'?mode=ro',uri=True)
 assert c.execute('pragma integrity_check').fetchone()[0]=='ok'
 assert c.execute('select count(*) from strict_candidates').fetchone()[0]==0
-def query(s):return pd.read_sql(s,c)
+def query(s):
+    """Run a read-only query on the cleaned database."""
+    return pd.read_sql(s,c)
 m=query('select date,market,feed,screened_value as value,reference_utc,available_at_utc,report_utc,audited from market_history order by feed,date')
 m=m[~m.feed.isin(['CBK','AXYS'])].copy()
 for market in ['NASI','USDKES']:

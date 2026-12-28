@@ -6,11 +6,13 @@ from itertools import combinations
 ROOT=Path(__file__).resolve().parents[1]
 I=ROOT/'input'
 def get(name,idx='date'):
+    """Read the named observations from the relevant input or results files."""
     t=pd.read_csv(I/(name+'.csv'),low_memory=False)
     if idx is None:return t
     t[idx]=pd.to_datetime(t[idx])
     return t.set_index(idx).sort_index()
 def stage(x):
+    """Assign dates to the study periods used to separate development and evaluation."""
     return np.select([x.year<=2023,x.year==2024,x.year==2025,x.year==2026],
                   ['development','validation_24','validation_25','case_26'],default='outside')
 def prior(t,x,key):
@@ -21,6 +23,7 @@ def prior(t,x,key):
     assert ((f[key]<f.index)|f[key].isna()).all()
     return f.rename_axis('date')
 def history(level,yield_curve=False):
+    """Construct the historical observations available to the forecast."""
     # Nonpositive WTI stays available for dollar differences. It cannot define a log price.
     p=level if yield_curve else level.where(level>0)
     v=p.diff()*100 if yield_curve else 100*(p/p.shift()-1)
@@ -38,6 +41,7 @@ def history(level,yield_curve=False):
     z['extreme3']=z.surprise_z.abs().ge(3).astype(float).where(z.surprise_z.notna())
     return z,v
 def own(level,yield_curve=False):
+    """Create lagged features from the market’s own price or yield history."""
     z,v=history(level,yield_curve)
     f=z.shift()
     f.insert(0,'observed_through',level.index.to_series().shift())
@@ -48,6 +52,7 @@ def own(level,yield_curve=False):
     y['target_ok']=y.target.notna()&~y.purged
     return f,y
 def markets(raw):
+    """Assemble the series on their respective observation calendars."""
     frames={};features=[];targets=[]
     for m,x in raw.groupby('name'):
         v=x.value.sort_index()
@@ -58,6 +63,7 @@ def markets(raw):
         targets.append(y.assign(market=m))
     return frames,pd.concat(features),pd.concat(targets)
 def pairs(frames):
+    """Match markets by date before calculating their joint statistics."""
     # Recalculate both returns on the same weekday grid. A blank removes the adjoining moves.
     b=frames['Brent']
     w=frames['WTI'].reindex(b.index)
@@ -82,6 +88,7 @@ def pairs(frames):
     X['observed_through']=X.index.to_series().shift()
     return X
 def context(dates):
+    """Align external controls with the requested forecast dates."""
     r=get('risk')
     r['risk_z30']=(r.GPRD-r.GPRD.shift().rolling(30).mean())/r.GPRD.shift().rolling(30).std()
     h=get('hormuz')
@@ -122,6 +129,7 @@ def vif(X,block):
         rows.append([block,k,len(z),value,'dependent' if value is None else 'review' if value>=5 else 'ok'])
     return pd.DataFrame(rows,columns=['block','feature','n','vif','status'])
 def diagnostics(own_features,cross):
+    """Check feature overlap and collinearity before fitting the models."""
     a=own_features[own_features.market.eq('Brent')].drop(columns='market').join(cross.add_prefix('pair_'))
     a=a[a.index.year<=2023]
     blocks={'history':['abs1','abs5','abs22'],'volatility':['abs1','abs5','abs22','sd5','sd22','rv22','up22','down22','draw22'],
