@@ -5,6 +5,7 @@ import pandas as pd
 import sys
 
 def news(out):
+    """Assemble the available news records and summarise their coverage."""
     b=pd.read_csv('input/gkg_batches.csv',dtype={'batch':str})
     n=pd.read_csv('input/gkg_titles.csv')
     old=pd.read_csv('input/news_days.csv')
@@ -25,7 +26,7 @@ def news(out):
     z=a.join(n.groupby('date').agg(hits=('record','size'),outlets=('source','nunique'),tone=('document_tone','mean'),
        finbert=('signed','mean'),dispersion=('signed','std'),negatives=('neg','sum'),bad_tags=('bad','sum'))).reset_index()
     assert z.hits.gt(0).all() and z.files.eq(96).all()
-    z['origin']='Phase 7'
+    z['origin']='machine learning'
     z['strict_ok']=False
     total=pd.concat([old,z],ignore_index=True).sort_values('date')
     assert total.date.is_unique and not total.strict_ok.any()

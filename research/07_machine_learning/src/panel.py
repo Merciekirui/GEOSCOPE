@@ -9,6 +9,7 @@ FEATURES=['abs1','mean5','mean22','mean66','median22','sd22','ewma','down22','pe
 SEQ=[f'r{i:02}' for i in range(22,0,-1)]
 
 def signals(r,prices):
+    """Build lagged predictors from observations available at each forecast origin."""
     # Percent returns are only built between adjacent grid points. Windows count valid returns.
     a=abs(r)
     v=np.mean(r[:22]**2)
@@ -20,7 +21,9 @@ def signals(r,prices):
         r[-1],ret(5),ret(22),100*(prices[-1]/prices[-22:].max()-1)]
 
 class Archive:
+    """Reconstruct the historical price series as it appeared in each dated release."""
     def __init__(self,path='input'):
+        """Load recorded prices, edition dates and changes for later point-in-time queries."""
         path=Path(path)
         self.p=pd.read_csv(path/'brent.csv',index_col=0,parse_dates=[0]).value
         self.e=pd.read_csv(path/'editions.csv',index_col=0,parse_dates=[0,1])
@@ -30,11 +33,13 @@ class Archive:
         assert self.p.index.equals(pd.bdate_range(*self.p.index[[0,-1]]))
         assert (self.e.last_quote<=self.e.index).all()
     def prior(self,d):
+        """Locate the most recent eligible edition before the requested date."""
         j=self.e.index.searchsorted(d)-1
         if j<0:raise ValueError('No earlier edition')
         return self.e.index[j]
     @lru_cache(None)
     def snapshot(self,v):
+        """Reconstruct the price history for the selected release."""
         row=self.e.loc[v]
         px=self.p.loc[:row.last_quote].copy()
         if v in self.ch:
@@ -44,6 +49,7 @@ class Archive:
         assert px.count()==row.quotes and px.dropna().gt(0).all()
         return px,100*px.pct_change(fill_method=None)
     def build(self):
+        """Construct the requested outputs from the prepared observations."""
         rows=[]
         for i,v in enumerate(self.e.index):
             px,r=self.snapshot(v)
@@ -63,6 +69,7 @@ class Archive:
         assert z.notna().all().all() and z.horizon.min()>=2
         return z
     def training(self,z,ref):
+        """Select outcomes available for training at the current refit date."""
         v=self.prior(ref)
         _,r=self.snapshot(v)
         # Recreate the label as it stood on the fit date, including any provisional observations.
@@ -74,6 +81,7 @@ class Archive:
         return t,v
 
 def reference(path='input'):
+    """Load the reference forecasts used to align the comparisons."""
     f=pd.read_csv(Path(path)/'forecasts.csv',parse_dates=['date','end','fit_date','vintage','last','fit_vintage','fit_end'])
     a=f[f.clock.eq('archive')].set_index('date').sort_index()
     a['full22']=f[f.clock.eq('prior')].set_index('date').consecutive
@@ -81,6 +89,7 @@ def reference(path='input'):
     return a
 
 def match(db,z,a):
+    """Check that the rebuilt panel agrees with the reference forecast dates and targets."""
     u=z.loc[a.index]
     for k in ['end','last','vintage','age','horizon']:assert u[k].equals(a[k]),k
     for k,m in [('median22','Median22'),('mean22','Mean22'),('abs1','Naive')]:

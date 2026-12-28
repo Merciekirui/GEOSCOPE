@@ -9,6 +9,7 @@ import pandas as pd
 from xgboost import DMatrix
 
 def explain(out):
+    """Estimate how the fitted price model responds to its input features."""
     out=Path(out)
     lock=json.loads((out/'selection.json').read_text())
     db=Archive()
