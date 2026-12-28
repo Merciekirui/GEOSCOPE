@@ -1,4 +1,7 @@
 """Optional local regeneration of the within-day candidates missing earlier model scores."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[1] / "shared"))
 import offline
 import os,sys
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -11,6 +14,7 @@ import pandas as pd,numpy as np
 from pathlib import Path
 from build import ROOT,sha
 def score(database,raw):
+ """Apply the language model to the screened records and write item scores."""
  hashes=pd.read_csv(ROOT/'inputs_model.csv').set_index('file').sha256
  for k in ('hfq','hfcon','hftok'):assert sha(raw/k)==hashes[k]
  with sqlite3.connect(database) as con:

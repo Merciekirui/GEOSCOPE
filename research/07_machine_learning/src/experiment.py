@@ -7,9 +7,11 @@ import json,sys
 from pathlib import Path
 
 def save(frame,file,index=True):
+    """Write the named results table to the output directory."""
     frame.to_csv(file,float_format='%.12g',index=index)
 
 def run(out):
+    """Execute the experiment and write its results to the requested directory."""
     out=Path(out)
     out.mkdir(parents=True,exist_ok=False)
     db=Archive()

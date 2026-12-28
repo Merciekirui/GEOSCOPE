@@ -7,35 +7,55 @@ import pandas as pd
 import numpy as np
 ROOT=Path(__file__).resolve().parent
 T=ROOT/'supplement'
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha(p):
+    """Return the SHA-256 digest of a local file."""
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 def check_inputs():
+ """Verify the input files against their recorded fingerprints before building."""
  for line in (ROOT/'inputs.sha256').read_text().splitlines():
   h,f=line.split('  ',1)
   if sha(ROOT/f)!=h:raise ValueError('Input changed: '+f)
 def utc(s):
+ """Convert the supplied timestamps to a common UTC clock."""
  return pd.to_datetime(s,utc=True,format='mixed').dt.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
-def source(f,**kw):return pd.read_csv(T/(f+'.csv'),low_memory=False,**kw)
+def source(f,**kw):
+    """Read a supplementary table with the supplied parsing options."""
+    return pd.read_csv(T/(f+'.csv'),low_memory=False,**kw)
 def archive(which):
+ """Open the requested source archive and return a reader for its tables."""
  z=ZipFile(ROOT/'inputs'/('GEOSCOPE_'+which+'_Private.zip'))
  def get(name,**kw):
+  """Read the named observations from the relevant input or results files."""
   b=z.read('GEOSCOPE_'+which+'/'+name)
   return pd.read_csv(io.BytesIO(b),low_memory=False,**kw)
  return get
-def A(n,**kw):return first('data/'+n+'.csv',**kw)
-def E(n,**kw):return second('data/'+n+'.csv',**kw)
+def A(n,**kw):
+    """Read a table from the initial acquisition archive."""
+    return first('data/'+n+'.csv',**kw)
+def E(n,**kw):
+    """Read a table from the extended acquisition archive."""
+    return second('data/'+n+'.csv',**kw)
 def put(name,frame,keys=None,export=False):
+ """Store a named table in the current build."""
  frame.to_sql(name,db,index=False,if_exists='fail',chunksize=5000)
  if keys:
   if frame[keys].isna().any().any():raise ValueError('Empty key in '+name)
   db.execute('CREATE UNIQUE INDEX ix_'+name+' ON '+name+' ('+','.join('"'+k+'"' for k in keys)+')')
  if export:frame.to_csv(out/(name+'.csv'),index=False,float_format='%.10g')
-def sql(q):return pd.read_sql(q,db)
+def sql(q):
+    """Fetch the query result from the research database as a data frame."""
+    return pd.read_sql(q,db)
 def stage(d):
+ """Assign dates to the study periods used to separate development and evaluation."""
  return np.select([d<'2024-01-01',d<'2026-01-01',d<'2026-02-28',d<'2026-04-01'],['development','validation','before','shock'],default='later')
-def dates(s):return s.dt.strftime('%Y-%m-%d')
+def dates(s):
+    """Format calendar dates as year, month and day."""
+    return s.dt.strftime('%Y-%m-%d')
 def clock(d,t,zone):
+ """Localise the observation time and reject ambiguous clocks before conversion to UTC."""
  return pd.to_datetime(d+' '+t).dt.tz_localize(zone,nonexistent='raise',ambiguous='raise').dt.tz_convert('UTC').dt.strftime('%Y-%m-%dT%H:%M:%SZ')
 def kenya():
+ """Assemble the Kenyan market records while preserving source identifiers."""
  k=E('Nairobi',dtype=str,keep_default_na=False)
  k.insert(0,'source_row',np.arange(1,len(k)+1))
  adj=source('adjustments')
@@ -86,6 +106,7 @@ def kenya():
  put('nairobi_session_evidence',sessions,['date'])
  return cross,p,sessions
 def releases():
+ """Build the release history used to check when each observation was available."""
  h=E('H10').rename(columns={'quote':'as_published'})
  wide=E('Markets')
  put('global_quotes',wide,['date'])
@@ -129,11 +150,14 @@ def releases():
  CREATE VIEW release_changes AS SELECT * FROM fx_vintages WHERE changed_from_previous=1;
  """)
 def key(url):
+ """Canonicalise a story URL so tracking parameters do not inflate article counts."""
  u=urlsplit(url)
  args=[(k,v) for k,v in parse_qsl(u.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in ('fbclid','gclid')]
  return u.netloc.lower().removeprefix('www.')+u.path.rstrip('/')+'?'+urlencode(sorted(args))
 def news():
+ """Assemble the available news records and summarise their coverage."""
  def stack(n,**kw):
+  """Combine initial and additional batches and retain their source labels."""
   return pd.concat([E(n,**kw).assign(part='initial'),source(n,**kw).assign(part='extension')],ignore_index=True)
  b=stack('Batches',dtype={'batch':str}).sort_values('batch')
  b['date']=pd.to_datetime(b.batch,format='%Y%m%d%H%M%S').dt.strftime('%Y-%m-%d')
@@ -184,6 +208,7 @@ def news():
  put('practice_summary',review.groupby(['relevance','supply_match']).size().reset_index(name='examples'),export=True)
  print('news',len(n),len(f),n.candidate.sum(),day.all_files.sum(),n[n.signed.notna()].time_flag.value_counts().to_dict())
 def features(v,mask,yield_series=False):
+ """Compute trailing measures without filling missing observations across dates."""
  # Each close and its predecessor must survive screening. Only consecutive reference rows enter the proxy.
  x=v.where(mask)
  delta=x.diff()*100 if yield_series else (x/x.shift(1)-1)*100
@@ -195,6 +220,7 @@ def features(v,mask,yield_series=False):
  frame['next_abs_move']=frame.magnitude.shift(-1)
  return frame
 def markets(cross,p,sessions):
+ """Assemble the series on their respective observation calendars."""
  y=source('treasury')
  dgs=A('DGS10')
  chk=y.merge(dgs,how='outer',on='date',validate='one_to_one')
@@ -223,6 +249,7 @@ def markets(cross,p,sessions):
  # Never calculate a return across a provider change. Each source has its own dated series.
  parts=[]
  def series(code,feed,v,unit,axis=None,hold=(),axis_type='weekday proxy'):
+  """Align the relevant price observations and retain their original units."""
   if axis is None:axis=bdays
   idx=pd.Index(axis)
   idx=idx[(idx>=v.index.min())&(idx<=v.index.max())]
@@ -263,7 +290,9 @@ def markets(cross,p,sessions):
  s=second('audit/Sensitivity.csv').set_index('date')
  g=cc[['six_present','SP500_dates','DCOILBRENTEU','DGS10','Forexite','USDKES','NASI']].copy()
  g['old_alternative']=s.possible
- def has(market):return g.index.isin(f[(f.market==market)&f.screened_value.notna()].date)
+ def has(market):
+     """Mark dates with a screened observation for the requested market."""
+     return g.index.isin(f[(f.market==market)&f.screened_value.notna()].date)
  g['kes_screened']=has('USDKES');g['nasi_screened']=has('NASI')
  base=g[['SP500_dates','DCOILBRENTEU','DGS10','Forexite']].all(axis=1)&g.kes_screened
  g['any_screened']=base&g.nasi_screened
@@ -279,6 +308,7 @@ def markets(cross,p,sessions):
  CREATE VIEW market_alerts AS SELECT * FROM market_history WHERE abs(move)>=CASE WHEN market='US10Y' THEN 20 ELSE 10 END;
  """)
 def main():
+ """Build the cleaned market and news database and export its summary tables."""
  global db,out,first,second
  if not __debug__:raise RuntimeError('Assertions must be enabled')
  check_inputs()

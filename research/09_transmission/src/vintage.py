@@ -5,7 +5,9 @@ import pandas as pd
 from functools import lru_cache
 
 class Archive:
+    """Reconstruct the historical price series as it appeared in each dated release."""
     def __init__(self,path='input'):
+        """Load recorded prices, edition dates and changes for later point-in-time queries."""
         path=Path(path)
         self.p=pd.read_csv(path/'brent.csv',index_col=0,parse_dates=[0]).value
         self.e=pd.read_csv(path/'editions.csv',index_col=0,parse_dates=[0,1])
@@ -15,11 +17,13 @@ class Archive:
         assert self.p.index.equals(pd.bdate_range(*self.p.index[[0,-1]]))
         assert (self.e.last_quote<=self.e.index).all()
     def prior(self,d):
+        """Locate the most recent eligible edition before the requested date."""
         j=self.e.index.searchsorted(d)-1
         if j<0:raise ValueError('No earlier edition')
         return self.e.index[j]
     @lru_cache(None)
     def snapshot(self,v):
+        """Reconstruct the price history for the selected release."""
         row=self.e.loc[v]
         px=self.p.loc[:row.last_quote].copy()
         if v in self.ch:

@@ -1,4 +1,7 @@
 """Score a fixed financial-headline test split locally and retain summary metrics only."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "shared"))
 import offline
 import hashlib,json
 from pathlib import Path
@@ -31,6 +34,7 @@ rng=np.random.default_rng(2026)
 idx=rng.integers(len(y),size=(5000,len(y)))
 from scipy.stats import rankdata
 def centre(a):
+    """Centre and scale within-row ranks for the correlation calculation."""
     u=rankdata(a,axis=1);u-=u.mean(axis=1)[:,None]
     return u/np.linalg.norm(u,axis=1)[:,None]
 lo,hi=np.percentile((centre(s[idx])*centre(y[idx])).sum(1),[2.5,97.5])

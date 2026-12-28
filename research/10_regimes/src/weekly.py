@@ -1,4 +1,7 @@
 """Weekly, retrospective analysis. The networks are distinct from daily forecast tests."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.append(str(_Path(__file__).resolve().parents[2] / "09_transmission/src"))
 import numpy as np
 import pandas as pd
 from statsmodels.tsa.regime_switching.markov_regression import MarkovRegression
@@ -6,11 +9,14 @@ from network import shares
 PANELS={'Core':'Brent SP500 NASI USDKES US10Y','Six':'Brent SP500 NASI USDKES US10Y Gold',
         'Kenya':'Brent NASI USDKES US10Y','Extended':'Brent USDKES US10Y ZAR INR EUR JPY WTI'}
 def markov(w,out):
+    """Fit a two-state model to weekly Brent movements and filter the evaluation period."""
     z=np.log1p(w.loc['2015-01-09':'2026-12-18','Brent'])
     assert z.notna().all()
     tr=z.loc[:'2025']
     np.random.seed(2026)
-    def model(x):return MarkovRegression(x,k_regimes=2,trend='c',switching_variance=True)
+    def model(x):
+        """Specify a two-state regression with a separate intercept and variance for each state."""
+        return MarkovRegression(x,k_regimes=2,trend='c',switching_variance=True)
     fit=model(tr).fit(search_reps=8,em_iter=10,maxiter=500,disp=False)
     assert fit.mle_retvals['converged']
     mu=fit.params[['const[0]','const[1]']].to_numpy()
@@ -24,12 +30,14 @@ def markov(w,out):
     r.to_csv(out/'markov.csv',index_label='end')
     return r
 def paired(W,n,begin):
+    """Form adjacent weekly pairs before splitting the sample so gaps cannot become lags."""
     # Form the one-week pairs before any selection. This avoids inventing lags across gaps.
     x=W[n].loc[begin:]
     y=x.shift(-1)
     keep=x.notna().all(axis=1)&y.notna().all(axis=1)
     return x[keep],y[keep]
 def conditional(x,y,cap=False):
+    """Fit the state-specific system on eligible pairs with optional upper-tail capping."""
     if len(x)<40:raise ValueError('support')
     z=np.vstack([x,y])
     if cap:z=np.minimum(z,np.quantile(z,.95,axis=0))
@@ -47,6 +55,7 @@ def conditional(x,y,cap=False):
     if np.linalg.eigvalsh(s).min()<=1e-12:raise ValueError('covariance')
     return a,s,radius
 def analyse(data,out):
+    """Compare the weekly systems across sentiment definitions and horizons."""
     w=pd.DataFrame({k:v['abs'].resample('W-FRI').mean().loc[:v.index.max()] for k,v in data.items()}).loc[:'2026-12-18']
     assert (w.index.to_series().diff().dropna()==pd.Timedelta(days=7)).all()
     r=markov(w,out)

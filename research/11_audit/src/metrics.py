@@ -5,8 +5,10 @@ from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.sandwich_covariance import S_hac_simple
 from prices import read
 def holm(p):
+    """Adjust a family of probabilities by Holm’s step-down procedure in the original order."""
     return multipletests(p,method='holm')[1]
 def recalc(out):
+    """Recalculate model scores from stored forecasts and compare the recorded values."""
     bm=read('bench_forecasts');ml=read('ml_predictions')
     assert bm.query("clock=='archive'").date.tolist()==ml.date.tolist()
     for c in ['Median22','ARCH','GARCH','HAR','EWMA','target']:
@@ -56,6 +58,7 @@ def recalc(out):
         print(mode,len(scores),'score rows',len(tests),'DM tests verified',flush=True)
     pd.DataFrame(records,columns='release clock period model n MAE RMSE QLIKE max_delta'.split()).to_csv(out/'recalculated.csv',index=False)
 def stress(out):
+    """Repeat the model ranking on subsamples to identify sensitivity to extreme dates."""
     p=pd.read_csv(out/'price_paths.csv',parse_dates=['end','date'])
     p['year']=p.end.dt.year
     cols=['Median22','median5','median66','expanding','XGBoost','ARCH','GARCH','Hybrid','ExtraTrees','base','tone_model']

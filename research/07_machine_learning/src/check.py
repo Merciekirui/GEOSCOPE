@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 
 def unit():
+    """Check the calculations on small examples that need no provider data."""
     assert np.allclose(holm([.03,.02,.2,.01]),[.06,.06,.2,.04])
     assert dm(np.array([-1.,1.,-2.,2.]),1)[2]==1
     from panel import signals
@@ -18,6 +19,7 @@ def unit():
     print('Synthetic checks passed')
 
 def check(path):
+    """Check the calculated results against independent identities or reference fits."""
     out=Path(path)
     if Path('inputs.sha256').exists():
         for line in Path('inputs.sha256').read_text().splitlines():

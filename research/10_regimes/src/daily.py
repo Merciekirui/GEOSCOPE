@@ -1,4 +1,7 @@
 """Expanding paired forecasts. Timing is approximate where verified release instants are absent."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.append(str(_Path(__file__).resolve().parents[2] / "09_transmission/src"))
 import pandas as pd
 import numpy as np
 from vintage import Archive
@@ -6,10 +9,12 @@ from network import holm
 MARKETS=['SP500','NASI','USDKES','US10Y','Gold']
 BASE=['latest','five','month','log_count','quiet','tone','usd']
 def history(r):
+    """Construct the historical observations available to the forecast."""
     a=r.dropna().abs()
     return pd.DataFrame({'latest':a,'five':a.rolling(5).mean(),'month':a.rolling(22).mean(),
         'lag1':a.shift(),'lag5':a.shift(5),'observed':a.index,'d1':a.index.to_series().shift(),'d5':a.index.to_series().shift(5)})
 def signals(news,archive):
+    """Build lagged predictors from observations available at each forecast origin."""
     idx=news.index
     usd=pd.read_csv('input/dollar.csv',index_col=0,parse_dates=[0,2])
     refs=usd.index.searchsorted(idx)-1
@@ -26,6 +31,7 @@ def signals(news,archive):
     common['usd_date']=u.observed.to_numpy()
     return common,oil
 def ridge(tr,te,cols):
+    """Fit a ridge regression using training-sample scaling and predict the holdout rows."""
     x=tr[cols].to_numpy(float)
     m=x.mean(0);s=x.std(0);s[s==0]=1
     x=(x-m)/s
@@ -33,6 +39,7 @@ def ridge(tr,te,cols):
     beta=np.linalg.solve(x.T@x+np.eye(x.shape[1]),x.T@(y-y.mean()))
     return np.maximum(0,y.mean()+((te[cols].to_numpy(float)-m)/s)@beta)
 def bootstrap(g,t,b,block):
+    """Estimate sampling uncertainty by drawing consecutive blocks of paired observations."""
     n=len(g)
     rng=np.random.default_rng(2026)
     counts=[]
@@ -41,6 +48,7 @@ def bootstrap(g,t,b,block):
         ix=m.reshape(500,-1)[:,:n]
         r=g[ix]
         def avg(mask):
+            """Calculate the mean for the requested group of forecasts."""
             z=mask[ix]
             return (r*z).sum(1)/z.sum(1).clip(1)
         diff=avg(t)-avg(b)
@@ -51,12 +59,14 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import QuantileRegressor
 
 def hybrid(tr,te,cols):
+    """Add a forest prediction of the ridge residual to the original ridge forecast."""
     # Fit a fixed second stage to the training residuals. Test errors never enter it.
     res=tr.y.to_numpy()-ridge(tr,tr,cols)
     forest=RandomForestRegressor(n_estimators=100,min_samples_leaf=20,random_state=2026,n_jobs=1)
     return np.maximum(0,ridge(tr,te,cols)+forest.fit(tr[cols],res).predict(te[cols]))
 
 def make(data,out):
+    """Build the paired daily market forecasts used to study asymmetric responses."""
     news=pd.read_csv('input/issues.csv',parse_dates=['anchor','date']).set_index('anchor')
     assert news.index.is_unique and not news.strict_ok.any() and (news.index-news.date).dt.days.eq(1).all()
     a=Archive()
@@ -137,6 +147,7 @@ def make(data,out):
     d[['anchor','end','market','fit','low','quiet','edition','oil_date']].to_csv(out/'schedule.csv',index=False)
     return d
 def reports(d,out):
+    """Tabulate errors and differences by market and sentiment group."""
     specs=[('increment','base','additive'),('threshold','additive','threshold'),
            ('hybrid_threshold','hybrid','hybrid_threshold'),('hybrid','additive','hybrid')]
     scores=[];inference=[];groups=[]
@@ -184,4 +195,4 @@ def reports(d,out):
     q.to_csv(out/'inference.csv',index=False)
     pd.DataFrame(scores,columns='market year model omit n base extended gain_pct contrast_tail_n contrast_other_n contrast'.split()).to_csv(out/'scores.csv',index=False)
     pd.DataFrame(groups,columns='market year condition n mean_move mean_gain enough gpr_cutoff'.split()).to_csv(out/'conditions.csv',index=False)
-    print('Phase 8 and 9 benchmark reconciliation passed.',flush=True)
+    print('Language and transmission benchmark reconciliation passed.',flush=True)

@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import sys
 def audit(out):
+    """Summarise publication evidence and coverage of the news sample."""
     out=Path(out)
     pub=get(YEARS,'publication')
     n=get(YEARS,'titles')

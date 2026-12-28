@@ -1,4 +1,7 @@
 """Exploratory fixed-issue study only. H1 requires verified 24-hour windows."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.append(str(_Path(__file__).resolve().parents[2] / "07_machine_learning/src"))
 from pathlib import Path
 import sys
 import pandas as pd
@@ -14,6 +17,7 @@ BASE=PRICE+['log_count','quiet']
 SPECS={'price':PRICE,'volume':BASE,'document':BASE+['tone'],'headline':BASE+['finbert']}
 
 def inputs(z,issues,delay):
+    """Align the news batch with price features after the specified publication delay."""
     d=issues.copy()
     d.index=pd.to_datetime(d.anchor)
     d['issue_date']=pd.to_datetime(d.date)
@@ -25,6 +29,7 @@ def inputs(z,issues,delay):
     return z.join(v,how='inner').sort_index()
 
 def predict(train,test,method,cols):
+    """Fit the selected model on training observations and predict the evaluation rows."""
     scale=StandardScaler().fit(train[cols])
     X=scale.transform(train[cols])
     Z=scale.transform(test[cols])
@@ -33,6 +38,7 @@ def predict(train,test,method,cols):
     return np.maximum(0,model.fit(X,train.y.to_numpy()).predict(Z))
 
 def forecasts(db,z,ref,issues,delay,method):
+    """Generate paired predictions for each model and publication delay."""
     v=inputs(z,issues,delay)
     chosen=ref.loc[ref.index.isin(v.index)]
     paths=[];log=[]
@@ -60,6 +66,7 @@ def forecasts(db,z,ref,issues,delay,method):
     return f,pd.DataFrame(log)
 
 def bootstrap(d,L):
+    """Estimate sampling uncertainty by drawing consecutive blocks of paired observations."""
     n=len(d)
     s=np.random.default_rng(2026).integers(n,size=(5000,(n+L-1)//L))
     take=((s[:,:,None]+np.arange(L))%n).reshape(5000,-1)[:,:n]
@@ -69,6 +76,7 @@ def bootstrap(d,L):
     return low,high,p
 
 def evaluate(f,out):
+    """Compare the fitted forecasts on identical eligible dates."""
     scores=[];tests=[]
     common=set(f.loc[f.delay.eq(0),'date']) & set(f.loc[f.delay.eq(1),'date'])
     for (method,delay),g in f.groupby(['method','delay']):
@@ -100,6 +108,7 @@ def evaluate(f,out):
         pd.DataFrame(rows).to_csv(out/(key+'.csv'),index=False,float_format='%.12g')
 
 def run(out):
+    """Execute the experiment and write its results to the requested directory."""
     out=Path(out);out.mkdir(exist_ok=False,parents=True)
     issues=prepare(out)
     db=Archive();z=db.build();a=reference();match(db,z,a)

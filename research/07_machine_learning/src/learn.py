@@ -21,6 +21,7 @@ GRID={'OLS':[0],'Ridge':[1,100],'Lasso':[.002,.02],'ElasticNet':[.002,.02],
     'LightGBM':[2,4],'CatBoost':[2,4],'LSTM':[6],'GRU':[6]}
 
 def learner(m,p):
+    """Construct a regression model with the specified hyperparameters."""
     if m=='OLS':return LinearRegression()
     if m=='Ridge':return Ridge(alpha=p)
     if m=='Lasso':return Lasso(alpha=p,max_iter=20000)
@@ -41,6 +42,7 @@ def learner(m,p):
     raise ValueError(m)
 
 def recurrent(m,p,t,u,y):
+    """Train the sequence model on past returns and predict the held-out observations."""
     # A small model limits parameter count when many adjacent anchors share a price history.
     torch.manual_seed(SEED)
     seq=np.vstack([t[SEQ].values,u[SEQ].values])
@@ -54,6 +56,7 @@ def recurrent(m,p,t,u,y):
     params=[*block.parameters(),*head.parameters()]
     optim=torch.optim.Adam(params,lr=.015)
     def output(i):
+        """Read the final recurrent state for the selected sequences and convert it into predictions."""
         final=block(x[i])[0][:,-1,:]
         return head(torch.cat((final,a[i]),dim=1)).flatten()
     for ep in range(8):
@@ -67,6 +70,7 @@ def recurrent(m,p,t,u,y):
         return output(slice(len(t),None)).numpy().astype(float)
 
 def fit_month(t,u,grid):
+    """Fit candidate learners on the current monthly training sample and predict the next block."""
     y=np.log1p(t.y.to_numpy())
     scale=StandardScaler().fit(t[FEATURES])
     X=pd.DataFrame(scale.transform(t[FEATURES]),columns=FEATURES)

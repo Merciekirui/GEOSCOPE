@@ -39,6 +39,7 @@ Each row below describes one CSV. MAE and RMSE refer to movement errors in perce
 | [secondary](../data/secondary.csv) | market, model variant, block, n, estimated saving, interval, raw p and across_18 Holm adjustment for secondary mean tests. |
 | [kenya](../data/kenya.csv) | quarter, n and USD/KES MAE for the median, ridge, full residual hybrid, own-history hybrid, or a hybrid excluding tone or Brent. |
 | [weekly](../data/weekly.csv) | panel, Friday end, horizon in weeks. total is mean off-diagonal row sum. Brent outward, inward and net are points. Five omits NASI, Six includes all six markets. |
+| [caps](../data/caps.csv) | Six markets, four weeks ahead. Each row caps each market’s weekly mean absolute moves at its own 95th or 99th percentile in the 104-week window, then refits the VAR. Net equals outward minus inward, in points. The three dates match the matrices in links.csv. |
 | [links](../data/links.csv) | end, horizon, source, receiver, percentage share. Includes each diagonal. Sum across sources for a given receiver. |
 | [states](../data/states.csv) | Pooled core panel excluding gold. spec is document tone, 95th-percentile cap or headline score. state is lower or higher. pairs, first and last describe qualifying pairs. net is Brent’s score at horizon weeks. |
 | [coverage](../data/coverage.csv) | year, dates attempted, readable full dates, retained items, verified dates meeting both clocks. The dates are selected and discontinuous. |

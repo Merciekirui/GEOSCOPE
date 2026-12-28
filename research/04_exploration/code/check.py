@@ -4,6 +4,7 @@ from pathlib import Path
 import pandas as pd
 from research import panel,phase
 def unit():
+    """Check the calculations on small examples that need no provider data."""
     dates=['2026-02-27','2026-03-02','2026-03-03','2026-03-04']
     t=panel('Test',pd.Series([80,88,None,92],index=dates))
     assert math.isclose(t.change[1],10) and t.change.isna().sum()==3
@@ -12,6 +13,7 @@ def unit():
     assert math.isclose(z.change[1],7)
     print('Passed boundary, gap, percentage and basis point checks')
 def verify():
+    """Validate the recorded outputs against the expected sample and arithmetic."""
     for line in Path('inputs.sha256').read_text().splitlines():
         dig,name=line.split('  ',1)
         assert hashlib.sha256(Path(name).read_bytes()).hexdigest()==dig,name
@@ -31,6 +33,7 @@ def verify():
             if r['feed'] in ['EIA','KenyaStocks','Frankfurter_CBK']:
                 series.setdefault(r['feed'],{})[r['date']]=float(r['screened_value']) if r['screened_value'] else None
     def get(k):
+        """Read the named observations from the relevant input or results files."""
         rows=list(series[k].items())
         return {(s,d):100*(b-a)/a for (s,a),(d,b) in zip(rows,rows[1:]) if a and b and d<='2026-03-31'}
     br=get('EIA')

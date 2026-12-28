@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 def score(folder,keyfile,out):
+    """Measure blind agreement and export disagreements for adjudication."""
     key=pd.read_csv(keyfile,dtype={'id':str}).query("group=='Blind'").set_index('id')
     assert len(key)==60 and key.index.is_unique
     labels=['relevant','direction','language']

@@ -4,6 +4,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 def archive():
+    """Read the dated article archive for the coverage audit."""
     rows=[];log=[]
     for year in range(2015,2026):
         path=Path('tmp/eia')/str(year)

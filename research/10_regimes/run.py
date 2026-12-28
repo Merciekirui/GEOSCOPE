@@ -1,4 +1,7 @@
 """Run the fixed study. Use a new output directory for each immutable replay."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.append(str(_Path(__file__).resolve().parents[1] / "09_transmission/src"))
 import argparse,sys,hashlib
 from pathlib import Path
 sys.path.insert(0,'src')

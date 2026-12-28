@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 def run(out):
+    """Execute the experiment and write its results to the requested directory."""
     b=pd.read_csv('input/gkg_batches.csv',dtype={'batch':str})
     a=pd.read_csv('input/gkg_titles.csv')
     old=pd.read_csv('input/old_days.csv')
@@ -29,7 +30,7 @@ def run(out):
     z.loc[z.readable.gt(0)&z.hits.isna(),'hits']=0
     z['strict_ok']=False
     assert set(z.date).isdisjoint(old.date)
-    all_days=pd.concat([z.assign(origin='Phase 6'),old[list(z)].assign(origin='Phase 5')]).sort_values('date')
+    all_days=pd.concat([z.assign(origin='benchmark'),old[list(z)].assign(origin='feature')]).sort_values('date')
     assert all_days.date.is_unique and all_days.files.eq(96).all()
     all_days.to_csv(Path(out)/'news_days.csv',index=False,float_format='%.12g')
     assert e.id.is_unique and e.url.is_unique

@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,pandas as pd,numpy as np
 def freeze():
+    """Verify release history and store the endpoint and changes for each price edition."""
     v=pd.read_csv('input/catalogue.csv')
     catalogue=v[(v.series=='DCOILBRENTEU')&(v.vintage>='2023-11-01')]
     b=pd.read_csv('input/brent.csv',index_col=0).value

@@ -1,14 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite this release when using the GEOSCOPE software. The README gives the working paper citation."
+message: "Use this record to identify the version of GEOSCOPE used in your analysis."
 type: software
+license: MIT
 title: "GEOSCOPE: Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock"
 authors:
   - family-names: Chepkorir
     given-names: Mercy
-version: 1.0.1
-date-released: '2026-12-27'
+version: 1.1.0
+date-released: '2026-12-28'
 repository-code: "https://github.com/Merciekirui/GEOSCOPE"
-url: "https://github.com/Merciekirui/GEOSCOPE/releases/tag/v1.0.1"
+url: "https://github.com/Merciekirui/GEOSCOPE/releases/tag/v1.1.0"
 keywords:
   - crude oil
   - volatility forecasting

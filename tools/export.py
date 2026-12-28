@@ -6,14 +6,17 @@ import pandas as pd
 import numpy as np
 
 def export(base, dest):
+    """Validate the source manifest and write the selected aggregate tables."""
     for item in (base/'inputs.sha256').read_text().splitlines():
         digest, f = item.split('  ')
         if hashlib.sha256((base/f).read_bytes()).hexdigest()!=digest:
             raise ValueError(f'Input mismatch in {f}')
     dest.mkdir(exist_ok=False)
     def get(name,source='input'):
+        """Read the named observations from the relevant input or results files."""
         return pd.read_csv(base/source/(name+'.csv'))
     def save(name,frame,cols):
+        """Write the named results table to the output directory."""
         frame[cols.split()].to_csv(dest/(name+'.csv'),index=False,float_format='%.11g',lineterminator='\n')
     r=get('recalculated','results')
     r=r[r.period.isin(['2024','2025','2026']) & r.clock.isin(['ML','archive'])]

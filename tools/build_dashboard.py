@@ -4,7 +4,7 @@ import json,sys
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/'src'))
 from geoscope import rows
-tables='geopolitical brent benchmarks language delays primary destinations lags kenya weekly links states coverage'.split()
+tables='geopolitical brent benchmarks language delays primary destinations lags kenya weekly caps links states coverage'.split()
 payload=json.dumps({k:rows(k) for k in tables},separators=(',',':'),allow_nan=False).replace('</','<\\/')
 html=(root/'dashboard/template.html').read_text(encoding='utf-8').replace('/*TABLES*/',payload)
 out=root/'dashboard/index.html'

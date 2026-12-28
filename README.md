@@ -1,45 +1,50 @@
 # GEOSCOPE
 
-![GEOSCOPE, oil risk and the price of news. Monthly mean absolute Brent movement reached 5.43% in March.](figures/GEOSCOPE.png)
+**Could yesterday’s news have helped me predict how far oil prices would move today?**
 
-**Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock**
+Mercy Chepkorir · Computational finance · 2026
 
-Mercy Chepkorir · Independent computational finance research · 26 December 2026
+[Explore the dashboard](https://merciekirui.github.io/GEOSCOPE/) · [Read the paper](docs/paper.pdf) · [Read the short version](docs/brief.pdf)
 
-[Working paper](docs/paper.pdf) · [Executive brief](docs/brief.pdf) · [Open the interactive dashboard](https://merciekirui.github.io/GEOSCOPE/) · [Reproduction guide](docs/REPRODUCE.md) · [Defence notes](docs/DEFENCE.md)
+In March, Brent moved **5.43%** on an average trading day, up from **1.73%** in January and February. I counted a fall and a rise of the same size equally. My question was whether the tone of geopolitical news gave me any warning of those large moves.
 
-> To what extent can geopolitical news sentiment improve the prediction of crude oil price volatility, and how did oil market volatility propagate across global financial markets during the 2026 oil supply shock?
+I tried forecasting the size of the next move twice. Both forecasts used price history and the number of relevant articles. For the second, I added a measure of how positive or negative the coverage was. Across **243 forecasts**, the mean absolute error (MAE) went from **2.13260 to 2.13810** percentage points. That is **0.258% more error**. I found no reliable gain from adding tone.
 
-Brent’s average absolute daily return rose from 1.73% in January and February to 5.43% in March. The largest March shares of forecast error variance attributed to Brent in the six-market model were in gold and Nairobi equities. Earlier news tone provided little additional forecasting value.
+There’s a limit to what I can say about news. I sampled one batch from the previous day. In a separate check of the archive, I could read **55 full days**, but I couldn’t verify both timing requirements for any of them. [See what the news sample covers](docs/DATA.md).
 
-### A Kenyan result worth checking
+## What happened in Kenya?
 
-In 2026, the USD/KES model combined ridge regression with a random forest fitted to its residuals. It reduced mean absolute error (MAE) by **18.29%** relative to ridge alone on the same inputs. The rolling median of 22 previous valid moves beat the hybrid in **all four quarters of 2026**. Across 231 matched forecasts, the hybrid’s MAE was 12.73% higher than the median’s.
+The result I’d check first is the one for the shilling. I used ridge regression to forecast the size of the next USD/KES move, then trained a random forest to predict what ridge missed. Together they cut MAE by **18.29%** compared with ridge alone.
 
-The quarterly pattern changed across years. The hybrid beat the median in 2024 Q3 and 2025 Q1. The separate Brent price hybrid averages XGBoost and GARCH forecasts.
+Would I have done better by simply taking the median of the last 22 valid moves? **Yes, in all four quarters of 2026.** Across the same 231 forecasts, the combined model made **12.73% more error** than the median. That changed how I read the first result. I could improve on ridge and still lose to a rule I could calculate in a spreadsheet.
 
-In the [Kenya view](https://merciekirui.github.io/GEOSCOPE/#kenya), select **Ridge**, then switch to **Median**. The [Kenya notebook](notebooks/03_Transmission.ipynb) reconstructs the comparison from the quarterly results.
+[Switch between Ridge and Median](https://merciekirui.github.io/GEOSCOPE/#kenya) or [check the quarterly figures](data/kenya.csv).
 
-## What the evidence supports
+Nairobi shares raised a different question. The weekly model linked much of the March variation in Nairobi to Brent. Could I use an earlier oil move to forecast the next day’s move in the Nairobi All Share Index? Adding Brent **raised MAE by 11.95%** across [113 matched forecasts through June](data/destinations.csv). A link during the same week gives me no guarantee that oil moved first.
 
-Percentage changes in MAE are relative to each reference forecast. For example, adding document tone increased MAE from 2.13260 to 2.13810 percentage points. That difference of 0.00550 percentage points is a **0.258% relative increase**.
+## How much does the choice of Friday matter?
 
-| Experiment | 2026 evidence | Interpretation |
-| --- | --- | --- |
-| Add document tone to price history and news volume | MAE increased by 0.258% across 243 forecasts | No reliable improvement |
-| Require an explicit geopolitical cue | Headline FinBERT reduced MAE by 0.011% relative to the screened volume model | Exploratory interval includes zero |
-| Compare 23 price rules | ARCH led on MAE, GARCH on RMSE and EWMA on QLIKE | The loss function changes the ranking |
-| Attribute variance across markets | Four-week Brent net score rose from 8.39 to 17.86 points between 27 February and 27 March | Descriptive, horizon-dependent association |
-| Add Brent to USD/KES forecasts | No significant improvement (adjusted p = 0.777) | MAE fell by 1.81% relative to the baseline at the original timing |
-| Add Brent to Nairobi equity forecasts | MAE rose 11.95% on 113 pairs to 30 June | A large weekly link did not imply a useful daily signal |
+![Brent’s net score on all 26 Fridays. The lowest and highest readings both occurred in March.](figures/weekly.png)
 
-**Research status.** This is a retrospective working paper. The daily experiment samples one previous-day news batch. None of the 55 readable full days met both historical timing requirements. Project-specific independent annotation and prospective validation remain open.
+I compared how much of the other markets’ forecast errors the model attributed to Brent with how much of Brent’s error it attributed to them. A positive score means the first total was larger. I used six markets and looked four weeks ahead.
 
-## Run the public analysis
+The score averaged **9.24 points** in January and February and **12.30** in March. It fell from **15.99 on 6 March** to **4.70 on 13 March**, then reached **17.86 on 27 March**, the highest of all 26 Fridays. Adjacent estimates share 103 of their 104 weeks. A single Friday gives a poor picture of the month.
 
-Clone or download this repository and open its root folder. The commands below use Python 3.12 and the standard library to check the published tables, reproduce summary calculations and verify the dashboard offline.
+I also limited each market’s largest moves to its own 95th percentile. The 27 March score fell to **10.56**, and the 26 June score went from **5.47 to −0.06**. Even the direction in June depends on how I treat extreme weeks. [All weekly scores](data/weekly.csv) · [Both caps](data/caps.csv)
 
-Model training, text classification, notebook execution and PDF rendering have separate dependencies. Refitting the research models also requires authorised inputs. See the [reproduction guide](docs/REPRODUCE.md) for the scope of each step.
+## Which oil forecast would I choose?
+
+If I score the average size of the mistakes, ARCH ranked **23rd of 23 in 2024**, **22nd in 2025** and **1st in 2026**. If big misses matter more, GARCH had the lowest root mean squared error in 2026. EWMA led on QLIKE, a loss measure for variance forecasts. I wouldn’t pick a model for next year from one year’s ranking.
+
+| Check the calculation | Source tables |
+| --- | --- |
+| [How unusual was March?](notebooks/01_Brent.ipynb) | [Daily moves by month](data/brent.csv) |
+| [Did the forecasts improve?](notebooks/02_Forecasts.ipynb) | [Price rankings](data/benchmarks.csv), [news errors](data/language.csv), [uncertainty](data/news_intervals.csv) |
+| [How did Kenya compare?](notebooks/03_Transmission.ipynb) | [Market shares](data/links.csv), [quarterly errors](data/kenya.csv) |
+
+## Check my results
+
+Download the repository and run these commands from its top folder with Python 3.12. They use the standard library and the published tables. Open `dashboard/index.html` in a browser to explore the same data offline.
 
 ```bash
 python review.py
@@ -48,28 +53,12 @@ python -m unittest discover -s tests -v
 python tools/build_dashboard.py --check
 ```
 
-For offline use, open **dashboard/index.html** in a browser after downloading the repository. Select **Present findings** to follow six research views. Use the arrow keys or next button. Each view exports the selected table. GitHub’s source viewer displays HTML code.
+The [reproduction guide](docs/REPRODUCE.md) distinguishes checks you can run here from model fits that need the original inputs. The [methods](docs/METHODS.md), [research code](research/README.md) and [hosting guide](docs/HOSTING.md) explain how the study and website work.
 
-## Explore the study
+I used AI assistance for code, analysis and writing. The tests let you check the arithmetic against the tables. They can’t independently label news or establish when an article first became available. This is a retrospective working paper.
 
-| Question | Notebook | Evidence |
-| --- | --- | --- |
-| How unusual was March? | [01 · Brent](notebooks/01_Brent.ipynb) | [Monthly movements](data/brent.csv) |
-| Do forecast gains survive alternative tests? | [02 · Forecasts](notebooks/02_Forecasts.ipynb) | [Price forecasts](data/benchmarks.csv), [news comparisons](data/news_intervals.csv), [geopolitical subset](data/geopolitical.csv) |
-| How did the relationships change? | [03 · Transmission](notebooks/03_Transmission.ipynb) | [Network shares](data/links.csv), [Kenyan comparison](data/kenya.csv) |
+## Data and reuse
 
-![Gold and Nairobi shares rose in March. The US equity share fell.](figures/03_Transmission.png)
+The [MIT licence](LICENSE) covers the original GEOSCOPE software and its software documentation only. It excludes the paper, brief, research figures, datasets, embedded data and third-party material.
 
-The [methods](docs/METHODS.md) describe the models and inference. The [data dictionary](docs/DATA.md) records sampling, units, sources and coverage. The [research directory](research/README.md) retains the Python methods from protocol to verification. The [public module](src/geoscope/__init__.py) reproduces summary arithmetic from aggregated outputs.
-
-## Dashboard hosting
-
-The [deployment guide](docs/HOSTING.md) explains how to package the three web files and run the optional GitHub Pages workflow. The offline dashboard works without a server. The research data needed for its charts are embedded in the HTML.
-
-## Access and attribution
-
-The public checks use aggregated research estimates. Private snapshots, price feeds, article text, model weights, blind reviews and daily index results are excluded. Exact model refits require authorised inputs. The [source inventory](data/sources.csv) and [Nairobi release register](data/kenya_sources.csv) preserve provider links. Barack Wanjawa’s Nairobi data were selected, harmonised and transformed under CC BY 4.0. Rights in other source material remain with the respective providers.
-
-**Suggested citation** · [Software citation](CITATION.cff)
-
-Chepkorir, M. (2026). *GEOSCOPE: Geopolitical news, crude oil volatility and financial market spillovers during the 2026 oil supply shock*. Independent working paper, 26 December.
+I selected, aligned and transformed Barack Wanjawa’s Nairobi data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Nairobi releases](data/kenya_sources.csv) and [source inventory](data/sources.csv). Other providers retain their own terms. I’ve left out restricted prices, article text, model weights and individual review records.

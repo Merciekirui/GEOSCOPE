@@ -1,11 +1,12 @@
-"""Reproduce Phase 11 in a new directory. No network calls."""
+"""Reproduce audit in a new directory. No network calls."""
 import argparse,sys,hashlib
 from pathlib import Path
 sys.path.insert(0,'src')
 import metrics,prices,cross,checks,news
 def main():
+    """Parse the run settings and execute the analysis in dependency order."""
     p=argparse.ArgumentParser()
-    p.add_argument('--sp',help='Local SP500 snapshot matching the Phase 9 digest')
+    p.add_argument('--sp',help='Local SP500 snapshot matching the transmission digest')
     p.add_argument('--out',default='replay')
     a=p.parse_args()
     for s in Path('inputs.sha256').read_text().splitlines():

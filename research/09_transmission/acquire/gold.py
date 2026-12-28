@@ -6,6 +6,7 @@ import pandas as pd
 D=Path('tmp/gold')
 D.mkdir(parents=True,exist_ok=True)
 def get(day):
+    """Read the named observations from the relevant input or results files."""
     d=day.date()
     url=d.strftime('https://www.forexite.com/free_forex_quotes/%Y/%m/%d%m%y.zip')
     p=D/f'{d}.zip'

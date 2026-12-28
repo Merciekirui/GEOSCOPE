@@ -10,6 +10,7 @@ RULES={
 'producer_policy':r'opec\w*|quota\w*|production|output|cuts? (?:supply|exports?)'}
 PATTERNS={k:re.compile(r'\b(?:'+v+r')\b',re.I) for k,v in RULES.items()}
 def markers(text):
+    """Flag geopolitical and supply language using the documented text patterns."""
     flags={k:int(bool(pattern.search(text))) for k,pattern in PATTERNS.items()}
     flags['mixed_cue']=flags['supply_pressure']*flags['relief_cue']
     return flags

@@ -3,6 +3,7 @@ import pandas as pd
 from pathlib import Path
 import sys
 def compare(a,b):
+    """Check corresponding records from two inputs for discrepancies."""
     paths=sorted(Path(a).glob('*.csv'))
     assert len(paths)==15 and {p.name for p in paths}=={p.name for p in Path(b).glob('*.csv')}
     for p in paths:

@@ -8,11 +8,14 @@ from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor
 HOSTS=['oilprice.com','arabnews.com','hellenicshippingnews.com','aljazeera.com','rigzone.com','offshore-technology.com']
 def normal(s):
+    """Reduce a title to lower-case tokens for comparison with publisher metadata."""
     return ' '.join(re.findall('[a-z0-9]+',html.unescape(s.lower())))
 def time_utc(s):
+    """Parse an explicitly zoned publication time and flag ambiguous timestamps as missing."""
     if not s or not re.search(r'(?:Z|[+-]\d\d:?\d\d)$',s.strip()):return pd.NaT
     return pd.to_datetime(s,errors='coerce',utc=True)
 def fetch(row):
+    """Check a publisher page for timing evidence linked to the original article."""
     a=dict(record=row.record,source=row.source,batch_utc=row.batch_utc,tag_utc=row.tag_utc,
         status='unavailable',checksum='',similarity=None,published=None,modified=None,
         ordered_metadata=False,history_verified=False,tag_same_minute=None)
@@ -28,6 +31,7 @@ def fetch(row):
     pub=[meta.get(k,'') for k in ['article:published_time','datepublished','pubdate','date']]
     modified=[meta.get('article:modified_time','')]
     def inspect(obj):
+        """Walk nested publisher metadata to find article records and publication dates."""
         if isinstance(obj,list):
             for item in obj:inspect(item)
         if isinstance(obj,dict):

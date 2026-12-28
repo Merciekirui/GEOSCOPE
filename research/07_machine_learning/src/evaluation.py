@@ -7,6 +7,7 @@ import sys
 
 REFS=['Median22','ARCH','GARCH','HAR','EWMA']
 def holm(p):
+    """Adjust a family of probabilities by Holm’s step-down procedure in the original order."""
     p=np.asarray(p)
     rank=np.argsort(p)
     adj=np.empty(len(p))
@@ -14,6 +15,7 @@ def holm(p):
     return adj
 
 def dm(d,L):
+    """Test the mean loss difference with a lag-adjusted variance estimate."""
     n=len(d)
     e=d-d.mean()
     lr=e@e/n+2*sum((1-j/(L+1))*(e[j:]@e[:-j])/n for j in range(1,L+1))
@@ -23,6 +25,7 @@ def dm(d,L):
     return se,z,2*norm.sf(abs(z))
 
 def evaluate(out):
+    """Compare the fitted forecasts on identical eligible dates."""
     out=Path(out)
     f=pd.read_csv(out/'predictions.csv',parse_dates=['date','end']).set_index('date')
     ml=list(f.loc[:,'OLS':])

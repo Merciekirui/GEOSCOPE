@@ -1,6 +1,7 @@
 """Compare only full UTC file days. Tone is financial wording, not disruption direction."""
 from research import pd,np,read,save,O
 def news():
+    """Assemble the available news records and summarise their coverage."""
     b=pd.concat([read(x+'_batches') for x in ['base','new']],ignore_index=True)
     n=pd.concat([read(x+'_news') for x in ['base','new']],ignore_index=True)
     assert n.record.is_unique and b.batch.is_unique and set(n.record.str.split('-').str[0])<=set(b.batch.astype(str))

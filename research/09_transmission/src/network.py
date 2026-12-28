@@ -5,10 +5,12 @@ PANELS={'Six':'Brent SP500 NASI USDKES US10Y Gold','Five':'Brent SP500 USDKES US
         'FX':'Brent USDKES US10Y ZAR INR EUR JPY WTI','Nairobi':'Brent NASI USDKES US10Y',
         'ExGold':'Brent SP500 NASI USDKES US10Y'}
 def holm(p):
+    """Adjust a family of probabilities by Holm’s step-down procedure in the original order."""
     p=np.asarray(p)
     order=p.argsort()
     return np.maximum.accumulate(p[order]*np.arange(len(p),0,-1)).clip(0,1)[order.argsort()]
 def fit(z):
+    """Fit a standardised one-lag VAR and reject deficient or unstable windows."""
     z=(z-z.mean(0))/z.std(0)
     X=np.column_stack([np.ones(len(z)-1),z[:-1]])
     B,_,rank,_=np.linalg.lstsq(X,z[1:],rcond=None)
@@ -21,6 +23,7 @@ def fit(z):
     if np.linalg.eigvalsh(S).min()<=1e-12:raise ValueError('singular covariance')
     return A,S,X,u,radius
 def shares(A,S,h):
+    """Compute row-normalised forecast variance shares with receivers in rows and sources in columns."""
     # The common forecast variance denominator cancels when each receiving row sums to 100.
     power=np.eye(len(S));num=np.zeros_like(S,dtype=float)
     for _ in range(h):
@@ -28,6 +31,7 @@ def shares(A,S,h):
         power=power@A
     return 100*num/num.sum(1)[:,None]
 def lagtests(A,X,u,names):
+    """Test each lagged link using autocorrelation-adjusted errors and correct for multiple tests."""
     # Conditional Granger non-predictability, one lag. Bartlett HAC with four lags.
     inv=np.linalg.inv(X.T@X)
     tests=[]
@@ -43,6 +47,7 @@ def lagtests(A,X,u,names):
                 tests.append([s,r,A[i,j],se[j],2*norm.sf(abs(A[i,j]/se[j]))])
     return [row+[p] for row,p in zip(tests,holm([t[-1] for t in tests]))]
 def run(W,C,out):
+    """Refit each Friday window and export shares, lag tests and capped comparisons."""
     stats=[];edges=[];audit=[];tests=[];stress=[]
     for name,nodes in PANELS.items():
         n=nodes.split()

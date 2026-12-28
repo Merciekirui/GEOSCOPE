@@ -1,6 +1,7 @@
 """Post-result diagnostic to separate nonlinear fitting from the information added."""
 from daily import *
 def check_shilling(data,out):
+    """Recalculate the shilling forecasts and compare them with the archived paths."""
     news=pd.read_csv('input/issues.csv',parse_dates=['anchor','date']).set_index('anchor')
     c,oil=signals(news,Archive())
     r=data['USDKES']['abs']

@@ -9,6 +9,7 @@ import hashlib,subprocess,html,json,re,sys
 D=Path('gkg')
 D.mkdir(exist_ok=True)
 def parse(ts):
+ """Fetch one GDELT batch and distinguish a failed download from an empty screen."""
  url='https://data.gdeltproject.org/gdeltv2/'+ts+'.gkg.csv.zip'
  p=D/(ts+'.json')
  if p.exists() and json.loads(p.read_text())['status']=='ok':return

@@ -24,6 +24,22 @@ class Filters(unittest.TestCase):
                         self.assertTrue(page.locator("#viz").inner_text().strip())
                         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                     # Reference inputs come from the CSV rather than the rendered chart.
+                    page.locator('button[data-i="3"]').click()
+                    for horizon in ('4', '1', '8', '4'):
+                        page.locator('select[data-name=Weeks]').select_option(horizon)
+                        dots = page.locator('#weekly circle')
+                        self.assertEqual(dots.count(), 26)
+                        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                        self.assertEqual(page.locator('#caps').is_visible(), horizon == '4')
+                    dots.nth(10).focus()
+                    self.assertIn('13 Mar 2026 · 4.70', page.locator('#reading').inner_text())
+                    self.assertIn('9.24 points', page.locator('#weekly').inner_text())
+                    self.assertIn('12.30', page.locator('#weekly').inner_text())
+                    self.assertIn('−0.06', page.locator('#caps').inner_text())
+                    self.assertIn('19.83', page.locator('#caps').inner_text())
+                    self.assertEqual(page.locator('#talk,#mode').count(), 0)
+                    page.locator('button[data-i="5"]').click()
+                    self.assertFalse(page.locator('#weekly').is_visible())
                     import csv
                     with (ROOT / "data/kenya.csv").open(encoding="utf-8") as stream:
                         quarters = list(csv.DictReader(stream))

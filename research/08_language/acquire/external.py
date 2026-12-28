@@ -1,10 +1,14 @@
 """Retain counts per source file only, without reproducing the source text."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "shared"))
 import json,sys,hashlib,zipfile,csv
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from cues import markers
 GOLD={'civil-unrest','embargo','prohibiting','geopolitical-tension','trade-financial-tension','crisis'}
 def audit(path,out):
+    """Check the completeness and consistency of the news archive."""
     z=zipfile.ZipFile(path)
     assert z.comment.decode()=='9fa4cfc51b00e985e53f909919a9d4907a11ca8b'
     assert not z.testzip()

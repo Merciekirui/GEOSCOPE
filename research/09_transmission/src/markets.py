@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 SP='bf73913b5dd34f084b86c4430410dca0f066621c5d7ac3f2ddbd3d309bb9f16c'
 def load(sp):
+    """Read and validate the observations required for the comparison."""
     m=pd.read_csv('input/markets.csv',parse_dates=['date'])
     quotes={k:g.set_index('date').value for k,g in m.groupby('name')}
     quotes['NASI_short']=quotes.pop('NASI')
@@ -23,6 +24,7 @@ def load(sp):
         data[k]=pd.DataFrame({'start':s.index.to_series().shift(),'move':r,'abs':r.abs()})
     return data
 def describe(data,out):
+    """Summarise event periods and build Friday averages with observation counts."""
     events=[];corr=[];wc={};wm={}
     for k,x in data.items():
         y=x['abs'].resample('W-FRI')

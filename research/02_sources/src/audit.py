@@ -8,8 +8,10 @@ D=ROOT/'data'
 O=ROOT/'audit'
 O.mkdir(exist_ok=True)
 def write(x,n):
+    """Save a named source audit table."""
     x.to_csv(O/(n+'.csv'),index=False,date_format='%Y-%m-%d')
 def read(n):
+    """Read the requested input table with its recorded column names."""
     return pd.read_csv(D/(n+'.csv'),parse_dates=['date'])
 if (ROOT/'checksums.txt').exists():
     for line in (ROOT/'checksums.txt').read_text().splitlines():
@@ -92,6 +94,7 @@ assert u.at['20260302','batches']==96
 write(u.reset_index(),'news_screen')
 rows=[]
 def item(key,t,units='observations'):
+    """Record coverage and units for one item in the source inventory."""
     d=pd.DatetimeIndex(t)
     rows.append([key,d.min(),d.max(),len(d),int((d.year==2026).sum()),units])
 for k,v in s.items():item(k,v.index,'dates' if k in ['SP500_dates','XNYS','H10_dates','events'] else 'values')

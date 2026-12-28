@@ -12,16 +12,22 @@ D=Path('data')
 O=Path(os.getenv('RESULTS','results'))
 periods=['Before','Shock','Later','All']
 def read(n):
+    """Read the requested input table with its recorded column names."""
     return pd.read_csv(D/(n+'.csv'))
 def save(n,df):
+    """Write the named results table to the output directory."""
     df.to_csv(O/(n+'.csv'),index=False,float_format='%.10g')
 def phase(d):
+    """Identify the observations before, during and after the March event window."""
     return np.where(d<'2026-02-28','Before',np.where(d<'2026-04-01','Shock','Later'))
 def subset(g,w):
+    """Restrict the panel to the selected event period or keep every observation."""
     return g if w=='All' else g[g.phase==w]
 def moves(level,yield_series=False):
+    """Calculate adjacent price movements or changes in yields in their own units."""
     return 100*level.diff() if yield_series else 100*(level/level.shift()-1)
 def series():
+    """Collect the market and Kenyan bulletin series for exploratory comparisons."""
     m=read('market')
     a=read('cbk')
     b=read('bulletins')
@@ -63,6 +69,7 @@ def series():
         key={'DCOILWTICO':'WTI','DEXINUS':'INR','DEXJPUS':'JPY','DEXSFUS':'ZAR','DEXUSEU':'EUR'}[s.name]
         yield key,s.reindex(pd.bdate_range('2026-01-01',s.index.max()).strftime('%Y-%m-%d')).rename_axis('date')
 def panel(name,level):
+    """Convert one level series into a dated panel of market moves."""
     assert level.index.is_unique and level.index.is_monotonic_increasing and (level.dropna()>0).all()
     t=pd.DataFrame({'date':level.index,'level':level.values,'change':moves(level,name=='US10Y').values})
     t['start']=t.date.shift()
@@ -72,6 +79,7 @@ def panel(name,level):
     assert t.change.notna().equals(t.level.notna()&t.level.shift().notna())
     return t
 def summarise(x):
+    """Report sample sizes and estimates separately for each comparison."""
     stats=[]
     for name,t in x.items():
         for w in periods:
@@ -95,6 +103,7 @@ def summarise(x):
             event.append([name,end,a,b,100*(b-a if name=='US10Y' else b/a-1)])
     save('event',pd.DataFrame(event,columns=['market','end','feb27','end_level','change']))
 def pairs(x,sp=False):
+    """Match markets by date before calculating their joint statistics."""
     rows=[];roll=[]
     for a,b in combinations(x,2):
         if sp!=('SP500' in (a,b)):continue
@@ -116,6 +125,7 @@ def pairs(x,sp=False):
     if not sp:save('rolling',pd.DataFrame(roll,columns=['market','type','first_end','date','r']))
     return frame
 def diagnostics(x):
+    """Check the distribution and time dependence of the observed series."""
     rows=[];path=[]
     for name in ['Brent','WTI','NASI','USDKES','Gold','US10Y']:
         t=x[name]
@@ -139,6 +149,7 @@ def diagnostics(x):
     save('diagnostics',pd.DataFrame(rows))
     save('cusum',pd.DataFrame(path,columns=['market','date','cumulative_deviation']))
 def markets():
+    """Assemble the series on their respective observation calendars."""
     x={n:panel(n,s) for n,s in series()}
     save('panel',pd.concat(x.values(),ignore_index=True))
     summarise(x)

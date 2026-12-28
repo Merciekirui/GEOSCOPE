@@ -16,6 +16,7 @@ SPECS = {'ARCH':('ARCH',0,0),'GARCH':('GARCH',0,1),'GJR':('GARCH',1,1),'EGARCH':
 MODELS = ['Median22','Naive','Mean22','HV22','EWMA','HAR',*SPECS]
 
 def load():
+    """Read and validate the observations required for the comparison."""
     price=pd.read_csv('input/brent.csv',index_col=0,parse_dates=[0]).value
     ed=pd.read_csv('input/editions.csv',index_col=0,parse_dates=[0,1])
     diff=pd.read_csv('input/changes.csv',parse_dates=[0,1])
@@ -25,6 +26,7 @@ def load():
     return price,ed,diff,t.loc[(t.date>='2024') & t.target_ok & ~t.purged].copy()
 
 def history(price,ed,diff,d,clock):
+    """Construct the historical observations available to the forecast."""
     # Truncate before transforming. A missing quote invalidates both adjacent returns.
     vintage=pd.NaT
     b=price.loc[price.index<d]
@@ -41,10 +43,12 @@ def history(price,ed,diff,d,clock):
     return r,vintage
 
 def spec(name,r):
+    """Construct the requested zero-mean ARCH-family volatility model."""
     vol,o,q=SPECS[name]
     return arch_model(r,mean='Zero',vol=vol,p=1,o=o,q=q,dist='normal',rescale=False)
 
 def project(name,p,v,k):
+    """Propagate fitted variance over the release gap to the target date."""
     # v is the next-step variance. Integrate the remaining Gaussian innovations.
     a=p['alpha[1]']; b=p.get('beta[1]',0); g=p.get('gamma[1]',0); w=p['omega']
     if name!='EGARCH':
@@ -61,10 +65,12 @@ def project(name,p,v,k):
     return math.exp(mu+log_factor)
 
 def har_x(r):
+    """Assemble short and long averages for the daily HAR regression."""
     a=r.abs()
     return np.column_stack([np.ones(len(a)),a,a.rolling(5).mean(),a.rolling(22).mean()])
 
 def simple(r):
+    """Calculate the reference forecasts from the available returns."""
     x=r.to_numpy()
     a=np.abs(x[-22:])
     ew=np.mean(x[:22]**2)
@@ -74,6 +80,7 @@ def simple(r):
             'HV22':C*np.sqrt(np.mean(a*a)),'EWMA':C*np.sqrt(ew)}
 
 def walk(price,ed,diff,t):
+    """Refit on expanding histories and generate date-matched out-of-sample forecasts."""
     forecasts=[]; log=[]
     for clock in ['prior','archive']:
         for month,frame in t.groupby(t.date.dt.to_period('M')):
@@ -121,6 +128,7 @@ def walk(price,ed,diff,t):
     return fc,pd.DataFrame(log)
 
 def dm(x,L):
+    """Test the mean loss difference with a lag-adjusted variance estimate."""
     d=x-x.mean()
     n=len(x)
     lr=d@d/n+2*sum((1-j/(L+1))*(d[j:]@d[:-j])/n for j in range(1,L+1))
@@ -129,6 +137,7 @@ def dm(x,L):
     return se,x.mean()/se,2*norm.sf(abs(x.mean()/se))
 
 def scores(fc):
+    """Calculate forecast losses and model comparisons on common dates."""
     scores=[];tests=[]
     full=fc[(fc.clock=='prior')&fc.consecutive].date
     for clock,f in fc.groupby('clock'):
@@ -168,6 +177,7 @@ def scores(fc):
     return s,pd.DataFrame(tests),delay.reset_index()
 
 def run(out):
+    """Execute the experiment and write its results to the requested directory."""
     out=Path(out)
     out.mkdir(exist_ok=False)
     f,fit=walk(*load())
