@@ -5,6 +5,7 @@ import pandas as pd
 d=Path('tmp/vintages')
 d.mkdir(exist_ok=True,parents=True)
 def fetch(day):
+    """Retrieve a source observation and record its availability."""
     path=d/(day+'.csv')
     if path.exists():return
     url='https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTWEXBGS&vintage_date='+day
