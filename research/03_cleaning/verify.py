@@ -5,6 +5,7 @@ import pandas as pd
 from build import features,clock,key,ROOT,check_inputs
 if not __debug__:raise RuntimeError('Assertions required')
 def unit():
+ """Check the calculations on small examples that need no provider data."""
  a=pd.Series(range(1,41),dtype=float)
  m=features(a,a.notna())
  a.iloc[29:]=70
@@ -20,8 +21,11 @@ def unit():
  assert key('https://www.example.org/a?utm_medium=ab#x')==key('https://example.org/a')
  print('Arithmetic, gap, timing and URL checks passed.')
 def verify(path):
+ """Validate the recorded outputs against the expected sample and arithmetic."""
  c=sqlite3.connect((path/'GEOSCOPE.sqlite').resolve().as_uri()+'?mode=ro',uri=True)
- def one(q):return c.execute(q).fetchone()[0]
+ def one(q):
+     """Return the first scalar value of a verification query."""
+     return c.execute(q).fetchone()[0]
  assert one('pragma integrity_check')=='ok'
  assert one('select count(*) from nairobi')==201048
  assert one('select count(*) from nairobi_excluded')==140
@@ -45,11 +49,14 @@ def verify(path):
  print('Verified database, registered row counts, version controls and exclusions.')
  c.close()
 def rebuild():
+ """Regenerate the database in a temporary directory and compare the exported tables."""
  with tempfile.TemporaryDirectory() as folder:
   new=Path(folder)/'result'
   subprocess.run([sys.executable,str(ROOT/'build.py'),str(new)],check=True)
   verify(new)
-  def hashes(p):return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.glob('*.csv')}
+  def hashes(p):
+      """Map each exported CSV filename to its SHA-256 digest."""
+      return {x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in p.glob('*.csv')}
   assert hashes(new)==hashes(ROOT/'output')
   db=sqlite3.connect(str(new/'GEOSCOPE.sqlite'))
   db.execute('ATTACH DATABASE ? AS original',(str(ROOT/'output'/'GEOSCOPE.sqlite'),))
