@@ -5,6 +5,7 @@ from experiment import *
 from archive import YEARS,get,aggregate
 
 def run_subsets(out):
+    """Repeat the news comparison under narrower definitions of relevant coverage."""
     out=Path(out);n=get(YEARS,'titles')
     db=Archive();z=db.build();a=reference();match(db,z,a)
     issues=pd.read_csv(out/'issues.csv')
