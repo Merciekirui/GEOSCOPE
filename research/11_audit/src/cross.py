@@ -5,6 +5,7 @@ from markets import load
 import pandas as pd,numpy as np
 names=['SP500','NASI','USDKES','US10Y','Gold']
 def resample(v,tail,other,block):
+    """Estimate overall and conditional savings by jointly resampling blocks of errors."""
     rng=np.random.default_rng(2026)
     n=len(v);draws=[]
     counts=np.column_stack([v,v*tail,tail,v*other,other])
@@ -20,8 +21,10 @@ def resample(v,tail,other,block):
         p=(1+np.sum(sample>=2*est))/(len(sample)+1)
         yield est,lo,hi,p
 def portion(frame):
+    """Return the percentage of baseline absolute error saved by the extended forecast."""
     return 100*(1-abs(frame.y-frame.extra).mean()/abs(frame.y-frame.base).mean())
 def paired(k,data,base,lag):
+    """Align earlier market histories at the chosen delay and refit both daily forecasts."""
     r=data[k]['abs'].dropna()
     prices=pd.DataFrame(dict(last=r,five=r.rolling(5).mean(),month=r.rolling(22).mean(),observed=r.index))
     # Guard the feature clock before joining any targets. Never forward-fill a price.
@@ -46,6 +49,7 @@ def paired(k,data,base,lag):
         out.append(z)
     return pd.concat(out)
 def cross(out,sp):
+    """Refit the cross-market comparisons at each delay and adjust the resulting tests."""
     x,_,_=vintage()
     data=load(sp)
     news=read('nlp8_issues',parse_dates=['anchor','date']).set_index('anchor')
@@ -67,6 +71,7 @@ def cross(out,sp):
     res=[];delays=[]
     price=pd.read_csv(out/'news_replay.csv',parse_dates=['date']).query('lag==0 & date>="2026-01-01"').set_index('date')
     def test(k,v,t,o):
+        """Evaluate the paired saving under both block lengths."""
         for L in [5,10]:
             for j,(est,lo,hi,p) in enumerate(resample(v,t,o,L)):
                 if k=='Brent' and j:continue

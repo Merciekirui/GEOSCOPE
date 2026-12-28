@@ -6,8 +6,11 @@ from pathlib import Path
 from scipy.linalg import lstsq
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBRegressor
-def read(n,**kw):return pd.read_csv('input/'+n+'.csv',**kw)
+def read(n,**kw):
+    """Read the requested input table with its recorded column names."""
+    return pd.read_csv('input/'+n+'.csv',**kw)
 def vintage():
+    """Reconstruct the dated Brent observations used in the refits."""
     p=read('brent',index_col=0,parse_dates=[0]).value
     e=read('editions',index_col=0,parse_dates=[0,1])
     revisions=read('changes',parse_dates=['date','vintage'])
@@ -39,11 +42,13 @@ def vintage():
     assert (x.vintage<x.index).all() and (x['last']<=x.vintage).all()
     return x,returns,cols+['age','horizon']
 def ridge(train,test,cols):
+    """Fit a ridge regression using training-sample scaling and predict the holdout rows."""
     # Augment the design with identity rows. The centred intercept remains unpenalised.
     X=train[cols].to_numpy(float);avg=X.mean(0);sd=X.std(0);sd[sd==0]=1
     b=lstsq(np.vstack([(X-avg)/sd,np.eye(len(cols))]),np.r_[train.y-train.y.mean(),np.zeros(len(cols))])[0]
     return np.maximum(0,train.y.mean()+(test[cols].to_numpy(float)-avg)/sd@b)
 def replay(out):
+    """Refit the price forecasts from the frozen inputs and compare them with the saved paths."""
     x,releases,cols=vintage()
     f=read('ml_predictions',index_col='date',parse_dates=['date','end','last','vintage','fit_date','fit_end','fit_vintage'])
     f0=read('features',index_col='date',parse_dates=['date','end'])

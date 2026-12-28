@@ -4,6 +4,7 @@ from prices import read
 from markets import load
 
 def verify(out):
+    """Validate the recorded outputs against the expected sample and arithmetic."""
     for phase in ['p9','p10']:
         e=read(phase+'_edges')
         keys=['panel','end','horizon'] if phase=='p9' else ['panel','spec','state','horizon']
@@ -46,6 +47,7 @@ def verify(out):
     assert not set(g.loc[g.status!='ok','anchor'])&set(read('p10_schedule').anchor)
     print('Shilling, Markov labels and quiet/gap distinctions checked.')
 def oil(out):
+    """Compare language labels with external oil event annotations."""
     q=read('oil_counts')
     assert q.doc.is_unique
     x=q[['tp','fp','tn','fn']].to_numpy()
