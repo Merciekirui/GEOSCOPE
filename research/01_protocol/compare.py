@@ -8,6 +8,7 @@ TARGETS=['BRENT','SP500','NASI','USDKES','US10Y','XAUUSD']
 TIMES=['cutoff','start','end','label_at','last_input_at']
 EXTRA=['common','oil1']
 def validate(df):
+    """Check market codes, timestamps and eligibility before comparing forecasts."""
     d=df.copy()
     if d.empty or not set(d.market).issubset(TARGETS): raise ValueError('Market code')
     for key in TIMES:
@@ -30,6 +31,7 @@ def validate(df):
     return d.sort_values(['market','end']).reset_index(drop=True)
 
 def forecast(panel):
+    """Fit paired regressions on eligible earlier outcomes and score the same future dates."""
     d=validate(panel)
     out=[]
     for code,g in d.groupby('market'):
@@ -44,6 +46,7 @@ def forecast(panel):
                 raise ValueError(f'{code} {month} needs 252 matured pairs and 100 covered training dates')
             q=train.tone.quantile(.10,interpolation='linear')
             def fit(keys):
+                """Fit the selected regression on the current training window."""
                 # The quiet flag distinguishes the neutral placeholder from observed neutral coverage.
                 X=train[keys].fillna(0.).to_numpy()
                 T=test[keys].fillna(0.).to_numpy()
@@ -63,12 +66,14 @@ def forecast(panel):
     return p
 
 def interval(g,conditional=False,block=5):
+    """Resample paired errors in blocks to estimate uncertainty around a saving."""
     # Resample observations jointly, retaining the group's label and both losses.
     rng=np.random.default_rng(2026)
     n=len(g)
     flags=g.negative.to_numpy()
     v=g.gain.to_numpy()
     def statistic(idx):
+        """Compute the average saving or the difference between the two tone groups."""
         if not conditional:return v[idx].mean(axis=1)
         mask=flags[idx]
         a=mask.sum(1)
@@ -85,6 +90,7 @@ def interval(g,conditional=False,block=5):
     return theta,lo,hi,p
 
 def summarise(p,block=5):
+    """Report sample sizes and estimates separately for each comparison."""
     rows=[]
     for (m,year),g in p.groupby(['market',p.end.dt.year]):
         for h in (['H1'] if m=='BRENT' else ['H2','H3']):
