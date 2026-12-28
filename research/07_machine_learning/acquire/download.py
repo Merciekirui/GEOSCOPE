@@ -1,9 +1,6 @@
-from sample import parse,ThreadPoolExecutor
+"""Use the econometrics implementation with this experiment’s local input paths."""
 from pathlib import Path
-import csv
-def times():
-    with open('../input/days.csv') as f:
-        dates=[r['date'].replace('-','') for r in csv.DictReader(f)]
-    return [f'{d}{h:02}{m:02}00' for d in dates[::-1] for h in range(24) for m in range(0,60,15)]
-if __name__=='__main__':
-    with ThreadPoolExecutor(12) as pool:list(pool.map(parse,times()))
+from runpy import run_path
+
+if __name__ == '__main__':
+    run_path(str(Path(__file__).resolve().parents[2] / "06_econometrics/acquire/download.py"), run_name='__main__')
