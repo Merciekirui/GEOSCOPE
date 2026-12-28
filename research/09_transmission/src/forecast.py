@@ -6,10 +6,12 @@ from network import holm
 MARKETS=['SP500','NASI','USDKES','US10Y','Gold']
 BASE=['latest','five','month','log_count','quiet','tone','usd']
 def history(r):
+    """Construct the historical observations available to the forecast."""
     a=r.dropna().abs()
     return pd.DataFrame({'latest':a,'five':a.rolling(5).mean(),'month':a.rolling(22).mean(),
         'lag1':a.shift(),'lag5':a.shift(5),'observed':a.index,'d1':a.index.to_series().shift(),'d5':a.index.to_series().shift(5)})
 def signals(news,archive):
+    """Build lagged predictors from observations available at each forecast origin."""
     idx=news.index
     usd=pd.read_csv('input/dollar.csv',index_col=0,parse_dates=[0,2])
     refs=usd.index.searchsorted(idx)-1
@@ -26,6 +28,7 @@ def signals(news,archive):
     common['usd_date']=u.observed.to_numpy()
     return common,oil
 def ridge(tr,te,cols):
+    """Fit a ridge regression using training-sample scaling and predict the holdout rows."""
     x=tr[cols].to_numpy(float)
     m=x.mean(0);s=x.std(0);s[s==0]=1
     x=(x-m)/s
@@ -33,6 +36,7 @@ def ridge(tr,te,cols):
     beta=np.linalg.solve(x.T@x+np.eye(x.shape[1]),x.T@(y-y.mean()))
     return np.maximum(0,y.mean()+((te[cols].to_numpy(float)-m)/s)@beta)
 def project(data,out):
+    """Refit destination forecasts with and without the latest available oil move."""
     news=pd.read_csv('input/issues.csv',parse_dates=['anchor','date']).set_index('anchor')
     assert news.index.is_unique and not news.strict_ok.any() and (news.index-news.date).dt.days.eq(1).all()
     a=Archive()
@@ -96,6 +100,7 @@ def project(data,out):
     d[['market','way','anchor','end','fit','date0_age','date1_age','date5_age','observed_age','usd_date_age']].to_csv(out/'timing.csv',index=False)
     return d
 def bootstrap(g,t,b,block):
+    """Estimate sampling uncertainty by drawing consecutive blocks of paired observations."""
     n=len(g)
     rng=np.random.default_rng(2026)
     counts=[]
@@ -104,6 +109,7 @@ def bootstrap(g,t,b,block):
         ix=m.reshape(500,-1)[:,:n]
         r=g[ix]
         def avg(mask):
+            """Calculate the mean for the requested group of forecasts."""
             z=mask[ix]
             return (r*z).sum(1)/z.sum(1).clip(1)
         diff=avg(t)-avg(b)
@@ -111,6 +117,7 @@ def bootstrap(g,t,b,block):
         counts.append(np.column_stack([r.mean(1),diff]))
     return np.vstack(counts)
 def summarise(d,W,out):
+    """Report sample sizes and estimates separately for each comparison."""
     biggest=W.loc['2026':,'Brent'].idxmax()
     rows=[];infer=[];err=[]
     for (k,way,year),z in d.groupby(['market','way',d.end.dt.year]):
