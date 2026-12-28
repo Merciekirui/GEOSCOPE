@@ -10,6 +10,7 @@ sys.path.insert(0,'src')
 from network import shares, PANELS
 import markets
 def check(path,sp):
+    """Check the calculated results against independent identities or reference fits."""
     data=markets.load(sp)
     get=lambda name:pd.read_csv(path/(name+'.csv'))
     e=get('edges')

@@ -4,6 +4,7 @@ import sys,argparse,hashlib
 sys.path.insert(0,'src')
 import markets,network,forecast,news
 def main():
+    """Parse the run settings and execute the analysis in dependency order."""
     p=argparse.ArgumentParser()
     p.add_argument('--sp',help='Local licensed SP500.csv snapshot')
     p.add_argument('--out',default='replay')

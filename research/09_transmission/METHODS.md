@@ -24,7 +24,7 @@ Brent outward sums its column excluding the diagonal. Inward sums its row exclud
 
 ## Matched daily experiment
 
-The original hypotheses require historical publication and score-ready instants and continuous 24-hour coverage. No sampled issue qualifies. This separate experiment reuses Phase 8's previous-calendar-day 14:00 UTC file at each weekday anchor, including Sunday files for Mondays. Of 1,297 anchors from 3 January 2022 to 22 December 2026, 1,282 have usable issues. Exclude gaps. Set quiet = 1 and model tone = 0 only for a valid file without matches. No newly added full day alters this sample.
+The original hypotheses require historical publication and score-ready instants and continuous 24-hour coverage. No sampled issue qualifies. This separate experiment reuses language's previous-calendar-day 14:00 UTC file at each weekday anchor, including Sunday files for Mondays. Of 1,297 anchors from 3 January 2022 to 22 December 2026, 1,282 have usable issues. Exclude gaps. Set quiet = 1 and model tone = 0 only for a valid file without matches. No newly added full day alters this sample.
 
 Forecast the move from the anchor to the next source-grid reference. The base contains the destination’s latest absolute move, means over five and 22 valid moves, log(1 + count), quiet flag, mean GKG document tone and the broad US dollar absolute move. The extended model adds only the latest available Brent absolute move. Reverse fits instead predict Brent and add the other market. Each direction has its own eligible targets. Require target end within both sources’ coverage. The earlier observation lookup carries the last valid feature only. No price or target is filled. The timing ledger reports ages in calendar days.
 
