@@ -2,6 +2,7 @@ import argparse
 from . import rank,summary
 
 def main():
+    """Print the study summary and the model ranking for the requested year and loss."""
     p=argparse.ArgumentParser(description='GEOSCOPE aggregate results')
     p.add_argument('--year',type=int,choices=[2024,2025,2026],default=2026)
     p.add_argument('--metric',choices=['MAE','RMSE','QLIKE'],default='MAE')
