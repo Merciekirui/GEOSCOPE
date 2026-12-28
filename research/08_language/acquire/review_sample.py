@@ -3,6 +3,7 @@ import hashlib,json
 from pathlib import Path
 import pandas as pd
 def draw():
+    """Select a reproducible set of articles for independent review."""
     pool=[]
     for y in range(2022,2027):
         a=pd.read_csv('tmp/'+str(y)+'_headlines.csv')
