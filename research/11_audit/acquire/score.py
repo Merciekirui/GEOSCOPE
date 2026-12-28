@@ -1,4 +1,7 @@
-"""Score GKG metadata after acquisition. Use the full argument for the six Phase 11 dates."""
+"""Score GKG metadata after acquisition. Use the full argument for the six audit dates."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "shared"))
 import offline
 import os
 os.environ['OPENBLAS_NUM_THREADS']='1'
@@ -6,6 +9,7 @@ os.environ['RAYON_NUM_THREADS']='2'
 import sys
 from urllib.parse import parse_qsl,urlencode
 def key(url):
+ """Canonicalise a story URL so tracking parameters do not inflate article counts."""
  u=urlsplit(url)
  args=[(k,v) for k,v in parse_qsl(u.query,keep_blank_values=True) if not k.lower().startswith('utm_') and k.lower() not in ('fbclid','gclid')]
  return u.netloc.lower().removeprefix('www.')+u.path.rstrip('/')+'?'+urlencode(sorted(args))
@@ -31,6 +35,7 @@ D.mkdir(exist_ok=True)
 for r in pd.read_csv('../input/model_hashes.csv').itertuples():
  assert hashlib.sha256((Path('raw')/r.file).read_bytes()).hexdigest()==r.sha256
 def gather():
+ """Read cached batch metadata and collect the candidate articles in time order."""
  batches=[]; stories=[]
  if PART=='full':
   from full import full_times
@@ -58,6 +63,7 @@ def gather():
  assert n.record.is_unique
  return n.sort_values(["batch","record"])
 def screen():
+ """Apply the language, topic and duplicate filters before scoring headlines."""
  n=gather()
  # A title match is only a candidate. Save rejected items as negative controls for review.
  words=r'\b(?:iran\w*|iraq\w*|war|wars|conflict|sanction\w*|supply|supplies|shipping|shipments?|tankers?|chokepoint|port|export\w*|pipeline\w*|hormuz|opec|russia\w*|ukrain\w*|attacks?|strikes?|blockade|gulf|middle east|strait|disruption\w*|ceasefire|outage\w*|embargo|red sea|saudi|output|production|invasion|refiner\w*|geopolitic\w*|libya|venezuela\w*)\b'
@@ -79,6 +85,7 @@ def screen():
  good=n[(n.lang=='en') & n.supply_match & ~n.repeat & (n.lang_conf>=.9)].sort_values('record')
  return good.copy()
 def score():
+ """Apply the language model to the screened records and write item scores."""
  good=screen()
  good=good.sort_values('record').reset_index(drop=True)
  print(len(good),flush=True)

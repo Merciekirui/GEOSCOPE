@@ -1,4 +1,7 @@
 """Score the CrudeOilNews gold split locally and retain only document counts and aggregate metrics."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "shared"))
 import offline
 import hashlib,json
 from pathlib import Path
