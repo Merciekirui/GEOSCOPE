@@ -43,3 +43,9 @@ $$q_{ij}=\frac{1}{S_{jj}}\sum_{h=0}^{H-1}[(A^hS)_{ij}]^2,\qquad w_{ij}=100q_{ij}
 Brent’s net score is $\sum_{i\ne B}w_{iB}-\sum_{j\ne B}w_{Bj}$. A positive value indicates a larger outward sum. At one week $A^0$ is the identity, leaving only contemporaneous covariance. The [network code](../research/09_transmission/src/network.py) implements the decomposition. The three milestone matrices in each of three horizons permit independent checks of row sums and direction.
 
 Different clocks, overlapping windows and joint news events limit causal interpretation. The [paper](paper.pdf) reports sample limits, estimates and sources.
+
+## How much does one Friday matter?
+
+For each Friday I used 104 weekly observations, including the week ending on that date. The next window drops one week and adds one. To compare periods I averaged the Friday scores with equal weights, keeping the same six markets and four-week horizon. The overlapping windows rule out interpreting these as independent draws.
+
+For the sensitivity check I used each series’ own sample quantile within the window. I replaced only observations above that cut-off with the cut-off itself, then standardised the capped data and refitted the VAR. I repeated this separately at 0.95 and 0.99. The [three dates](../data/caps.csv) are the dates with published matrices. A cap can increase the net score because it changes both directions and all the fitted coefficients. The separate sentiment split excludes gold and uses different groups of weeks.

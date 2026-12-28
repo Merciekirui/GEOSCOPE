@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><title>GEOSCOPE | Executive brief</title>
+<!DOCTYPE html>
+<html lang="en-GB"><meta charset="utf-8"/><title>GEOSCOPE | Executive brief</title>
 <style>
 @page{size:A4;margin:0}*{box-sizing:border-box}body{background:#d9e3e6;color:#142f3d;margin:0;font:16px/1.45 'Lato',Arial,sans-serif}
 section{width:210mm;height:296.8mm;margin:16px auto;background:#fff;position:relative;break-after:page;padding:13mm 17mm 18mm}
@@ -16,15 +17,15 @@ section:nth-of-type(6) table td{padding:5px 9px}section:nth-of-type(6) figure,se
 section{line-height:1.36}h1{font-size:36px;margin:0}h3{margin:16px 0 6px}.lead{font-size:18px}.by{margin:11px 0 14px}figure{margin:10px 0}aside{padding:10px 16px;margin:12px 0}
 @media print{body{background:white}section{margin:0}*{print-color-adjust:exact}}
 </style>
-<section><header>GEOSCOPE &nbsp; / &nbsp; Executive brief <span>26 December 2026</span></header>
+<section><header>GEOSCOPE   /   Executive brief <span>28 December 2026</span></header>
 <h1>Oil risk rose sharply. Did earlier news help predict it?</h1>
-<div class="by">Mercy Chepkorir &nbsp; · &nbsp; Computational finance &nbsp; · &nbsp; Kenya</div>
-<p class="lead">Brent’s average absolute daily move rose from 1.73% before March to 5.43% in March. Earlier document tone did little to improve forecasts of the next day’s move.</p>
-<figure><img style="max-height:216px" src="../figures/01_Brent.png" alt="March has the largest mean and median daily movement of 2026."><figcaption>Daily Brent spot movements by month, January to 22 December. The sample contains 243 valid returns. Source: EIA via FRED, GEOSCOPE calculations.</figcaption></figure>
+<div class="by">Mercy Chepkorir   ·   Computational finance   ·   Kenya</div>
+<p class="lead">I wanted to know whether the news gave any warning of March’s large price swings. Brent’s average daily move more than tripled, from 1.73% in January and February to 5.43% in March.</p>
+<figure><img alt="March has the largest mean and median daily movement of 2026." src="../figures/01_Brent.png" style="max-height:216px"/><figcaption>Daily Brent spot movements by month, January to 22 December. The sample contains 243 valid returns. Source: EIA via FRED, GEOSCOPE calculations.</figcaption></figure>
 <h3>What changed across markets?</h3>
-<p>At a four-week horizon, Brent’s net connectedness rose from 8.39 points on 27 February to 17.86 on 27 March, then fell to 5.47 on 26 June. The March links were strongest for gold and Nairobi equities. With a one-week horizon, March’s net score was just 0.07. These estimates cannot separate a supply shock from common news.</p>
+<p>In my six-market model, Brent’s four-week net score averaged 9.24 points in January and February and 12.30 in March. It fell from 15.99 to 4.70 in a week, then peaked at 17.86 on 27 March. Capping each market at its 95th percentile cut that peak to 10.56. Gold and Nairobi shares had the largest links to Brent that Friday.</p>
 <h3>Which forecasts improved?</h3>
-<p>Document tone increased Brent forecast error by 0.258% relative to a price-and-volume model. Headline FinBERT reduced it by 0.058%. Both intervals included zero. Requiring a geopolitical cue left a headline gain of just 0.011%. The shilling result was inconclusive (adjusted p = 0.777) despite a 1.81% relative error reduction. For Nairobi equities, error increased by 11.95% through June.</p>
-<aside><strong>Why this matters.</strong> In 2026 the USD/KES hybrid cut error by 18.29% against ridge. The rolling median beat the hybrid in all four quarters. The hybrid’s annual error was 12.73% higher than the median’s.</aside>
-<p class="source"><strong>Scope.</strong> This retrospective study used one daily archive batch. Independent human labels and a time-stamped prospective test are outstanding. See the working paper, Tables 1–5, for the sample, methods and evidence.</p>
+<p>When I added document tone to prices and news counts, average absolute error rose by 0.258%. Scoring headlines instead cut error by 0.058%. Both intervals included zero. Adding earlier oil moves cut the shilling’s error by 1.81% (adjusted p = 0.777) but raised Nairobi’s by 11.95% through June.</p>
+<aside>For the shilling, combining ridge with a random forest cut error by 18.29% against ridge alone. I’d still have done better with a rolling median. It won all four quarters of 2026 and the combined model’s error was 12.73% higher.</aside>
+<p class="source">I used one archived news batch a day. I still need independent labels and a fresh test with recorded publication and scoring times. The paper gives the methods and full results.</p>
 </section></html>
