@@ -1,4 +1,7 @@
 """Independent checks of archived paths, row directions, support, and the Markov filter."""
+from pathlib import Path as _Path
+import sys as _sys
+_sys.path.append(str(_Path(__file__).resolve().parents[1] / "09_transmission/src"))
 import sys
 from pathlib import Path
 import numpy as np
@@ -9,7 +12,10 @@ sys.path.insert(0,'src')
 from markets import load
 from weekly import PANELS
 def check(folder,sp):
-    def get(file):return pd.read_csv(folder/(file+'.csv'))
+    """Check the calculated results against independent identities or reference fits."""
+    def get(file):
+        """Read the named observations from the relevant input or results files."""
+        return pd.read_csv(folder/(file+'.csv'))
     d=load(sp)
     p=get('markov_fit').set_index('parameter').value
     tr=np.array([p['p[0->0]'],p['p[1->0]']])
