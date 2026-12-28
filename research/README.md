@@ -1,6 +1,8 @@
 # Research code map
 
-These folders retain the stages’ own file layouts to preserve local imports. Run stage-specific commands inside that folder, with its own dependencies and authorised source inputs. Original readmes describe the evidence and file structure at that point in the research. They can name private exports, diagnostic dashboards or earlier coverage counts. Use the root working paper and data dictionary for the consolidated interpretation.
+For the numbers in the paper, start with the [public checks](../docs/REPRODUCE.md). The folders below explain how I got from source files to those tables. Each README gives a starting command and identifies the parts that need original observations.
+
+Keep the folders together. The scripts resolve shared imports from their own paths, but read and write the experiment’s data relative to the working directory. Run each command from its stated folder and use separate environments when package versions differ.
 
 | Folder | Function |
 | --- | --- |
@@ -16,4 +18,12 @@ These folders retain the stages’ own file layouts to preserve local imports. R
 | [10_regimes](10_regimes/) | Sentiment groups, filters and asymmetric effects |
 | [11_audit](11_audit/) | Independent calculations and stability tests |
 
-The early stages include source scripts selected from working folders. Later stages use the code releases with private inputs and original execution outputs omitted. To review without private inputs, use the [public guide](../docs/REPRODUCE.md). Download scripts access third parties. Check licences and save new editions separately. The old exploratory dashboard templates require private build inputs. The consolidated dashboard runs offline.
+## Where to change shared code
+
+- [shared/sample.py](shared/sample.py) retrieves one GDELT batch. [shared/offline.py](shared/offline.py) blocks network connections before local inference on Linux. Run them in separate processes.
+- [shared/cues.py](shared/cues.py) contains the language filters used across the later experiments.
+- [model.py](06_econometrics/src/model.py) supplies the econometric forecasts. The [price panel](07_machine_learning/src/panel.py) also supplies the language experiment.
+- [Transmission](09_transmission/src/) holds the market, release and network routines used by the regime analysis. The audit has a separate implementation for its independent checks.
+- Where two experiments have the same command, the shorter entry point runs the original script with the current experiment’s inputs. Keep the current working directory when following these calls.
+
+The early news samples cover fewer dates than the final [archive register](../data/coverage.csv). I kept these experiments separate so the added dates and changing eligibility rules remain visible. Treat a fresh provider download as a new input until its fingerprint matches.
