@@ -7,6 +7,7 @@ from statsmodels.stats.multitest import multipletests
 from model import MODELS,load
 
 def run(out):
+    """Recompute price-model losses after omitting event periods and extreme returns."""
     out=Path(out)
     p,_,_,t=load()
     f=pd.read_csv(out/'forecasts.csv',parse_dates=['date','end','last'])

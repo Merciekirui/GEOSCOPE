@@ -8,6 +8,7 @@ from scipy.stats import norm
 from model import load,history,project,spec,C,walk,MODELS,dm,simple
 
 def unit():
+    """Check the calculations on small examples that need no provider data."""
     r=pd.Series(np.tile([.5,1.,-1.,-.5,1.,-4.,.9,2.,.4],50))
     assert np.isclose(simple(r)['Median22'],statistics.median(abs(r.tail(22))))
     stat=dm(np.array([1.,-1.,3.,-3.]),1)
@@ -23,6 +24,7 @@ def unit():
     print('Synthetic checks passed')
 
 def verify(out):
+    """Validate the recorded outputs against the expected sample and arithmetic."""
     out=Path(out)
     p,ed,diff,t=load()
     f=pd.read_csv(out/'forecasts.csv',parse_dates=['date','end','last','vintage','fit_date','fit_end'])
@@ -68,6 +70,7 @@ def verify(out):
     print('Every target, edition choice and median reconciled. Annual scores and perturbation passed.')
 
 def compare(left,right):
+    """Check corresponding records from two inputs for discrepancies."""
     for p in sorted(Path(left).glob('*.csv')):
         q=Path(right)/p.name
         pd.testing.assert_frame_equal(pd.read_csv(p),pd.read_csv(q),check_exact=False,rtol=1e-6,atol=1e-8)
