@@ -2,6 +2,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 def get(year):
+    """Read the named observations from the relevant input or results files."""
     url=f'https://www.eia.gov/todayinenergy/archive.php?my={year}'
     p=Path('tmp/eia')/str(year)
     p.parent.mkdir(parents=True,exist_ok=True)

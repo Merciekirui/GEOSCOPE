@@ -8,6 +8,7 @@ from vintages import fetch
 from freeze import freeze
 
 def prepare():
+    """Assemble the input tables and verify the expected dates."""
     manifest=pd.read_csv('config/edition_hashes.csv')
     path=Path('input')
     if path.exists():raise FileExistsError('Use a fresh checkout with no input folder')
