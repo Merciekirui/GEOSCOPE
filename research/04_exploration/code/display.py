@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 import json,sys
 def build(dest):
+    """Render the exploratory results into a local HTML view."""
     dest=Path(dest)
     dest.mkdir(exist_ok=True,parents=True)
     src=Path(__file__).with_name('explorer.html').read_text()

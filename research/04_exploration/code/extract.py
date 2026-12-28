@@ -1,4 +1,4 @@
-"""Optional. Extract the Phase 3 snapshot without altering it. Keep output private."""
+"""Optional. Extract the cleaning snapshot without altering it. Keep output private."""
 from pathlib import Path
 import sqlite3,sys,hashlib
 import pandas as pd
